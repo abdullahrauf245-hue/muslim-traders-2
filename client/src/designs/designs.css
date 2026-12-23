@@ -1,0 +1,998 @@
+/* Shared layout for the 3D designs. Each theme sets its own colour, type and section shapes. */
+.ds {
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  position: relative;
+}
+.ds h1,
+.ds h2,
+.ds h3 {
+  font-family: var(--head);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.ds h1 {
+  font-size: clamp(2.6rem, 5.4vw, 5.25rem);
+  line-height: 1;
+  font-weight: var(--head-weight);
+}
+.ds h2 {
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: var(--head-weight);
+}
+.ds h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: var(--head-weight);
+}
+.ds p {
+  max-width: 38rem;
+  text-wrap: pretty;
+}
+.ds :focus-visible,
+.cv :focus-visible {
+  outline: 3px solid var(--focus, var(--accent));
+  outline-offset: 3px;
+}
+.ds section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Navigation */
+.ds-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 0.85rem var(--pad);
+  background: var(--nav);
+}
+.ds-name {
+  font-family: var(--head);
+  font-weight: var(--head-weight);
+  font-size: 1.4rem;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.ds-nav nav {
+  display: flex;
+  gap: 1.75rem;
+}
+.ds-nav nav a {
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.6rem 0;
+}
+.ds-nav nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  text-decoration-thickness: 2px;
+}
+.ds-burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  white-space: nowrap;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--round);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.ds-button:hover {
+  background: var(--accent-deep);
+}
+.ds-button:active {
+  transform: scale(0.97);
+}
+.ds-button-small {
+  min-height: 44px;
+  padding: 0 1.15rem;
+  font-size: 1rem;
+}
+
+/* Scroll scene: the stage stays put while the notes pass over it */
+.ds-track {
+  position: relative;
+}
+.ds-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.ds-canvas {
+  position: absolute;
+  inset: 0;
+}
+.ds-canvas canvas {
+  display: block;
+}
+.ds-beats {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.ds-beat {
+  min-height: 115svh;
+  padding: 0 var(--pad);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.ds-beat:last-child {
+  min-height: 100svh;
+}
+.ds-beat a,
+.ds-note {
+  pointer-events: auto;
+}
+.ds-hero {
+  min-height: 100svh;
+}
+.ds-hero p {
+  margin: 1.4rem 0 2rem;
+  font-size: 1.2rem;
+  max-width: 28rem;
+}
+.ds-note {
+  width: min(27rem, 100%);
+  padding: 2rem;
+  background: var(--panel);
+  border-radius: var(--round-lg);
+}
+.ds-note h2 {
+  font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+  margin-bottom: 0.8rem;
+}
+
+/* Sections */
+.ds-section {
+  padding: clamp(4.5rem, 9vw, 9rem) var(--pad);
+}
+.ds-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.ds input,
+.ds select {
+  height: 52px;
+  padding: 0 1.1rem;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  background: var(--field);
+  border: 1.5px solid var(--line);
+  border-radius: var(--round);
+}
+.ds input {
+  flex: 1 1 15rem;
+  min-width: 0;
+}
+.ds input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.ds-seg {
+  display: inline-flex;
+  padding: 4px;
+  gap: 2px;
+  background: var(--field);
+  border: 1.5px solid var(--line);
+  border-radius: var(--round);
+}
+.ds-seg button {
+  min-height: 41px;
+  padding: 0 1.05rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: calc(var(--round) - 4px);
+}
+.ds-seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.ds-prices-head > p {
+  margin-top: 0.8rem;
+  color: var(--soft);
+}
+.ds table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.ds thead th {
+  position: sticky;
+  top: 4.3rem;
+  z-index: 1;
+  background: var(--table, var(--bg));
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--soft);
+}
+.ds th,
+.ds td {
+  padding: 0.85rem 0.75rem;
+  text-align: right;
+}
+.ds th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.ds tbody th {
+  font-weight: 600;
+}
+.ds tbody tr {
+  border-top: 1px solid var(--line);
+}
+.ds tbody tr:hover {
+  background: var(--hover);
+}
+.ds td:nth-of-type(2) {
+  font-weight: 700;
+}
+.ds-empty {
+  padding: 3rem 0;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+.ds-history li {
+  display: grid;
+  gap: 0.4rem 2rem;
+}
+.ds-owner strong,
+.ds-owner span {
+  display: block;
+}
+.ds-contact {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem 6rem;
+  align-items: end;
+}
+.ds-phone {
+  display: inline-block;
+  margin: 1.75rem 0 0.75rem;
+  font-family: var(--head);
+  font-weight: var(--head-weight);
+  font-size: clamp(2rem, 4.6vw, 4.2rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.ds-phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.15em;
+}
+.ds-contact address {
+  font-style: normal;
+  font-size: 1.2rem;
+}
+.ds-contact dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+.ds-contact dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.ds-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  padding: 2rem var(--pad) 6.5rem;
+  border-top: 1px solid var(--line);
+}
+.ds-footer a {
+  margin-left: auto;
+  font-weight: 600;
+}
+.ds-switch {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 50;
+  display: flex;
+  padding: 4px;
+  border-radius: 12px;
+  background: #15181a;
+  color: #fff;
+  font:
+    500 0.95rem/1 system-ui,
+    sans-serif;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.28);
+}
+.ds-switch a {
+  padding: 0.8rem 1rem;
+  border-radius: 9px;
+}
+.ds-switch a:hover {
+  background: #2d3235;
+}
+.ds-switch a[aria-current] {
+  background: #fff;
+  color: #15181a;
+}
+
+/* ── Route: model town in daylight ── */
+.ds-route {
+  --bg: #cfe6f0;
+  --ink: #12333b;
+  --soft: #40616a;
+  --line: #9fc3d1;
+  --field: #e6f3f8;
+  --panel: #fff;
+  --accent: #c93a12;
+  --on-accent: #fff;
+  --accent-deep: #a52c0a;
+  --nav: #cfe6f0;
+  --hover: #bfdce8;
+  --round: 12px;
+  --round-lg: 20px;
+  --head: "Gabarito", sans-serif;
+  --head-weight: 700;
+  --body: "Hanken Grotesk", sans-serif;
+}
+.ds-route .ds-hero {
+  justify-content: flex-start;
+  padding-top: clamp(6.5rem, 17vh, 11rem);
+}
+.ds-route .ds-hero h1 {
+  max-width: 8.6em;
+  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+}
+.ds-route .ds-prices {
+  --bg: #fff;
+  --table: #fff;
+  --line: #d5e2e7;
+  --field: #f1f7f9;
+  --hover: #f1f7f9;
+  background: #fff;
+  display: grid;
+  grid-template-columns: minmax(18rem, 1fr) 2fr;
+  gap: 3rem 5rem;
+}
+.ds-route .ds-prices-head {
+  position: sticky;
+  top: 7rem;
+  align-self: start;
+}
+.ds-route .ds-history {
+  background: #0f5a44;
+  color: #f3fbf5;
+  --line: #3a7c67;
+}
+.ds-route .ds-history ol {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3.5rem 2rem;
+  margin-top: 4rem;
+}
+.ds-route .ds-history li {
+  align-content: start;
+}
+.ds-route .ds-history li:nth-child(1) {
+  grid-column: 1 / span 5;
+}
+.ds-route .ds-history li:nth-child(2) {
+  grid-column: 7 / span 6;
+}
+.ds-route .ds-history li:nth-child(3) {
+  grid-column: 3 / span 5;
+}
+.ds-route .ds-history li:nth-child(4) {
+  grid-column: 8 / span 5;
+}
+.ds-route .ds-years {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: #ffc65c;
+}
+.ds-route .ds-history h3 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+.ds-route .ds-network {
+  background: #ffc13d;
+}
+.ds-route .ds-network dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem 6rem;
+  margin-top: 3rem;
+}
+.ds-route .ds-network dd {
+  font: 700 clamp(4rem, 11vw, 10rem) / 0.95 var(--head);
+}
+.ds-route .ds-network dt {
+  font-size: 1.2rem;
+  max-width: 18rem;
+  margin-top: 0.75rem;
+}
+.ds-route .ds-network dl div {
+  display: flex;
+  flex-direction: column;
+}
+.ds-route .ds-owner blockquote > p {
+  font: 600 clamp(2rem, 4.6vw, 4.25rem) / 1.1 var(--head);
+  max-width: 17em;
+}
+.ds-route .ds-owner footer {
+  margin-top: 2.25rem;
+  font-size: 1.15rem;
+}
+.ds-route .ds-brands {
+  background: #fff;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem 5rem;
+}
+.ds-route .ds-brands ul {
+  columns: 2;
+  font: 600 clamp(1.6rem, 2.8vw, 2.5rem) / 1.5 var(--head);
+}
+
+/* ── Stock: warehouse at night ── */
+.ds-stock {
+  --bg: #0d1f1a;
+  --ink: #f2ede0;
+  --soft: #a9bab1;
+  --line: #2c4a40;
+  --field: #153028;
+  --panel: #0d1f1a;
+  --accent: #f0b13c;
+  --on-accent: #1d1406;
+  --accent-deep: #ffc966;
+  --nav: #0d1f1a;
+  --hover: #153028;
+  --round: 4px;
+  --round-lg: 4px;
+  --head: "Big Shoulders Stencil", sans-serif;
+  --head-weight: 800;
+  --body: "Barlow", sans-serif;
+}
+.ds-stock .ds-hero {
+  justify-content: flex-start;
+  padding-top: 6.2rem;
+  align-items: center;
+  text-align: center;
+}
+.ds-stock .ds-hero h1 {
+  font-size: clamp(3.4rem, 9.4vw, 9rem);
+  line-height: 0.9;
+}
+.ds-stock .ds-hero p {
+  margin: 1rem 0 1.4rem;
+  max-width: 34rem;
+}
+.ds-stock h2 {
+  font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+  line-height: 1;
+}
+.ds-stock .ds-note h2 {
+  font-size: clamp(2.2rem, 3.4vw, 3.3rem);
+}
+.ds-stock .ds-note .ds-years {
+  color: var(--accent);
+  font: 700 1.7rem/1.2 var(--head);
+  margin-bottom: 0.4rem;
+}
+.ds-stock .ds-ops {
+  background: #c48d4e;
+  color: #20130a;
+  --line: #9a6a34;
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 3rem 5rem;
+}
+.ds-stock .ds-ops dl > div {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.5rem 2.5rem;
+  padding: 1.75rem 0;
+  border-top: 2px solid var(--line);
+}
+.ds-stock .ds-ops dt {
+  font: 800 1.9rem/1.05 var(--head);
+}
+.ds-stock .ds-owner {
+  text-align: center;
+}
+.ds-stock .ds-owner blockquote > p {
+  font: 700 clamp(2.4rem, 6vw, 5.6rem) / 1 var(--head);
+  max-width: 16em;
+  margin: 0 auto;
+}
+.ds-stock .ds-owner footer {
+  margin-top: 2.25rem;
+  font-size: 1.15rem;
+}
+.ds-stock .ds-prices {
+  --bg: #12291f;
+  background: #12291f;
+  --table: #12291f;
+}
+.ds-stock .ds-prices-head {
+  margin-bottom: 2.5rem;
+}
+.ds-stock .ds-seg button[aria-pressed="true"] {
+  color: #12291f;
+}
+.ds-stock .ds-network {
+  background: #f0b13c;
+  color: #1d1406;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3rem 5rem;
+  align-items: end;
+}
+.ds-stock .ds-network dl {
+  display: grid;
+  gap: 2rem;
+}
+.ds-stock .ds-network dl div {
+  display: flex;
+  flex-direction: column;
+}
+.ds-stock .ds-network dd {
+  font: 800 clamp(4.5rem, 12vw, 11rem) / 0.85 var(--head);
+}
+.ds-stock .ds-network dt {
+  font-size: 1.2rem;
+  margin-top: 0.6rem;
+}
+.ds-stock .ds-brands ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.9em;
+  margin-top: 2.5rem;
+  font: 700 clamp(2.2rem, 5vw, 4.6rem) / 1.05 var(--head);
+  color: #dba868;
+}
+.ds-stock .ds-contact {
+  background: #12291f;
+}
+.stock-tag {
+  position: absolute;
+  translate: -50% -100%;
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.6rem 0.85rem;
+  background: #f2ede0;
+  color: #1d1406;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 500;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* ── Rates: the price board ── */
+.ds-rates {
+  --bg: #f7b718;
+  --ink: #10231c;
+  --soft: #4a3f12;
+  --line: #c98f06;
+  --field: #ffd667;
+  --panel: #fff;
+  --accent: #0b5a41;
+  --on-accent: #fff;
+  --accent-deep: #073d2c;
+  --nav: #f7b718;
+  --hover: #ffc83d;
+  --round: 10px;
+  --round-lg: 18px;
+  --head: "Archivo", sans-serif;
+  --head-weight: 800;
+  --body: "Archivo", sans-serif;
+}
+.ds-rates h1,
+.ds-rates h2 {
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+.rates-hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(20rem, 5fr) 8fr;
+  padding: 5rem 0 0 var(--pad);
+}
+.rates-copy {
+  align-self: center;
+  padding-bottom: 3rem;
+}
+.rates-copy h1 {
+  font-size: clamp(2.6rem, 4.7vw, 4.7rem);
+}
+.rates-copy > p {
+  margin: 1.25rem 0 1.75rem;
+  font-size: 1.15rem;
+  max-width: 26rem;
+}
+.rates-read {
+  margin-top: 1rem;
+  padding: 1.4rem;
+  background: #fff;
+  border-radius: var(--round-lg);
+  max-width: 27rem;
+}
+.rates-read label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.rates-read select {
+  width: 100%;
+  background: #f4f1e6;
+  border-color: #d8d2bd;
+  font-weight: 700;
+}
+.rates-read dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+.rates-read dt {
+  font-size: 0.95rem;
+  color: #55594d;
+}
+.rates-read dd {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.rates-board {
+  position: relative;
+  min-height: 26rem;
+}
+.rates-canvas {
+  touch-action: pan-y;
+}
+.rates-board p {
+  position: absolute;
+  right: var(--pad);
+  bottom: 5.2rem;
+  font-size: 1rem;
+  font-weight: 500;
+  pointer-events: none;
+}
+.ds-rates .ds-ops {
+  background: #0b5a41;
+  color: #fdf6e0;
+}
+.ds-rates .ds-ops dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 5rem;
+  margin-top: 3.5rem;
+}
+.ds-rates .ds-ops dt {
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.ds-rates .ds-ops dd {
+  max-width: 32rem;
+}
+.ds-rates .ds-history {
+  background: #e9f4f8;
+  --line: #a9cbd8;
+}
+.ds-rates .ds-history ol {
+  margin-top: 3rem;
+}
+.ds-rates .ds-history li {
+  grid-template-columns: 1.1fr 2fr;
+  align-items: baseline;
+  padding: 1.75rem 0;
+  border-top: 2px solid var(--line);
+}
+.ds-rates .ds-years {
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3.2vw, 2.9rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.ds-rates .ds-prices {
+  --bg: #fff;
+  background: #fff;
+  --line: #e2ddcb;
+  --field: #f7f4ea;
+  --soft: #55594d;
+  --hover: #f7f4ea;
+}
+.ds-rates .ds-prices-head {
+  margin-bottom: 2.5rem;
+}
+.ds-rates .ds-owner {
+  background: #c92a15;
+  color: #fff;
+}
+.ds-rates .ds-owner blockquote {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 2rem 4rem;
+  align-items: end;
+}
+.ds-rates .ds-owner blockquote > p {
+  font-size: clamp(2rem, 4.8vw, 4.6rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  max-width: none;
+}
+.ds-rates .ds-network dl {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem 4rem;
+  margin-top: 3rem;
+}
+.ds-rates .ds-network dl div {
+  display: flex;
+  flex-direction: column;
+}
+.ds-rates .ds-network dd {
+  font-weight: 900;
+  font-stretch: 70%;
+  font-size: clamp(4.5rem, 14vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+}
+.ds-rates .ds-network dt {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  max-width: 18rem;
+}
+.ds-rates .ds-brands {
+  background: #8fd0ec;
+}
+.ds-rates .ds-brands ul {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.3vw, 2.1rem);
+}
+
+/* ── Phones and tablets ── */
+@media (max-width: 860px) {
+  .ds-nav {
+    gap: 0.6rem;
+    padding-block: 0.6rem;
+  }
+  .ds-burger {
+    display: grid;
+  }
+  .ds-nav nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem var(--pad) 1.5rem;
+    background: var(--nav);
+  }
+  .ds-nav nav[data-open="true"] {
+    display: flex;
+  }
+  .ds-nav nav a {
+    font-size: 1.35rem;
+    padding: 0.8rem 0;
+  }
+  .ds .ds-hero {
+    justify-content: flex-start;
+    padding-top: 5.6rem;
+  }
+  .ds-hero p {
+    margin: 0.9rem 0 1.25rem;
+    font-size: 1.1rem;
+  }
+  .ds-beat {
+    justify-content: flex-start;
+    padding-top: 5.5rem;
+  }
+  .ds-note {
+    padding: 1.4rem;
+  }
+  .ds-route .ds-prices,
+  .ds-route .ds-brands,
+  .ds-stock .ds-ops,
+  .ds-stock .ds-network,
+  .ds-contact,
+  .ds-rates .ds-ops dl,
+  .ds-rates .ds-network dl,
+  .ds-rates .ds-owner blockquote {
+    grid-template-columns: 1fr;
+  }
+  .ds-route .ds-prices-head {
+    position: static;
+  }
+  .ds-route .ds-history ol {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .ds-route .ds-history li:nth-child(n) {
+    grid-column: auto;
+  }
+  .ds-stock .ds-ops dl > div,
+  .ds-rates .ds-history li {
+    grid-template-columns: 1fr;
+  }
+  .ds-rates .ds-brands ul {
+    grid-template-columns: auto auto;
+  }
+  .ds-seg {
+    width: 100%;
+  }
+  .ds-seg button {
+    flex: 1;
+    padding: 0 0.5rem;
+  }
+  .rates-hero {
+    grid-template-columns: 1fr;
+    padding: 5.2rem 0 5.5rem;
+  }
+  .rates-copy {
+    padding: 0 var(--pad);
+    display: contents;
+  }
+  .rates-copy > * {
+    margin-inline: var(--pad);
+    max-width: none;
+  }
+  .rates-copy > p {
+    margin-block: 0.8rem 1rem;
+  }
+  .rates-copy .ds-seg {
+    width: auto;
+  }
+  .rates-board {
+    order: 1;
+    min-height: 0;
+    height: 24rem;
+  }
+  .rates-board p {
+    right: 0;
+    left: 0;
+    bottom: 0.25rem;
+    padding: 0 var(--pad);
+    max-width: none;
+  }
+  .rates-read {
+    order: 2;
+  }
+  /* The price table becomes one block per brand, with every label kept */
+  .ds thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+  }
+  .ds tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 1rem;
+    padding: 1.1rem 0;
+  }
+  .ds tbody th {
+    grid-column: 1 / -1;
+    padding: 0;
+    font-size: 1.15rem;
+  }
+  .ds td {
+    padding: 0;
+    text-align: left;
+  }
+  .ds td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--soft);
+  }
+  .ds-footer {
+    flex-direction: column;
+  }
+  .ds-footer a {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds *,
+  .cv * {
+    transition: none !important;
+  }
+}
+
+/* ── Canvas: every design side by side ── */
+.cv {
+  --ink: #1c2226;
+  --bg: #fff;
+  --field: #fff;
+  --line: #c3c9cd;
+  --round: 10px;
+  --accent: #1d5fa8;
+  min-height: 100vh;
+  width: max-content;
+  min-width: 100%;
+  padding: 2.5rem;
+  background: #dfe3e6;
+  color: var(--ink);
+  font-family: "Hanken Grotesk", sans-serif;
+}
+.cv header {
+  position: sticky;
+  left: 2.5rem;
+  width: calc(100vw - 5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+.cv header .ds-seg {
+  margin-left: auto;
+  width: auto;
+}
+.cv h1,
+.cv h2 {
+  font-family: "Gabarito", sans-serif;
+  letter-spacing: 0;
+  font-size: 1.75rem;
+}
+.cv section {
+  margin-top: 3rem;
+}
+.cv-row {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+.cv-row a {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgb(28 34 38 / 0.16);
+}
+.cv-row iframe {
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}

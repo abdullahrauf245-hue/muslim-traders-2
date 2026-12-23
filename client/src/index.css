@@ -162,7 +162,7 @@
   body,
   #root {
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip; /* hidden would break position: sticky */
   }
   html {
     scroll-behavior: smooth;

@@ -1,24 +1,32 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
+import { lazy, Suspense } from "react";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
 
-/* Design Philosophy: Modern Minimalist with Warm Accents
-   - Light theme with warm cream background
-   - Deep navy primary, terracotta accents
-   - Clean typography with Georgia headings and Poppins body */
+// Each page loads on its own, so three.js only downloads where it is used.
+const RouteDesign = lazy(() => import("./designs/RouteDesign"));
+const StockDesign = lazy(() => import("./designs/StockDesign"));
+const RatesDesign = lazy(() => import("./designs/RatesDesign"));
+const Canvas = lazy(() => import("./designs/Canvas"));
+const Home = lazy(() => import("./pages/Home"));
 
 function Router() {
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={null}>
+      <Switch>
+        <Route path={"/"} component={RouteDesign} />
+        <Route path={"/stock"} component={StockDesign} />
+        <Route path={"/rates"} component={RatesDesign} />
+        <Route path={"/original"} component={Home} />
+        <Route path={"/canvas"} component={Canvas} />
+        <Route path={"/404"} component={NotFound} />
+        {/* Final fallback route */}
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 
