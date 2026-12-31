@@ -1,0 +1,385 @@
+/* Legacy: white, maroon and dusty rose around one coin. */
+.lg {
+  --maroon: #6b0f24;
+  --deep: #4a0817;
+  --rose: #dca8ad;
+  --blush: #f8e9ea;
+  --bg: #fff;
+  --ink: var(--maroon);
+  --soft: #7c3a48;
+  --accent: var(--maroon);
+  --on-accent: #fff;
+  --accent-deep: #87172f;
+  --focus: #b8485c;
+  --round: 999px;
+  --head: "Yeseva One", serif;
+  --head-weight: 400;
+  --body: "Plus Jakarta Sans", sans-serif;
+  /* Shared price board */
+  --pb-bg: #fff;
+  --pb-ink: var(--deep);
+  --pb-title: var(--maroon);
+  --pb-field: var(--blush);
+  --pb-field-hover: #f1d8da;
+  --pb-on: var(--maroon);
+  --pb-round: 18px;
+  font-size: 1.125rem;
+  overflow-x: clip;
+}
+.lg ::selection {
+  background: var(--rose);
+  color: var(--deep);
+}
+.lg h2 {
+  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  line-height: 1.02;
+}
+
+.lg-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem var(--pad);
+}
+.lg-nav > a {
+  font-family: var(--head);
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0.7rem 0;
+}
+.lg-nav nav {
+  display: flex;
+  gap: clamp(1rem, 2.6vw, 2.5rem);
+}
+.lg-nav nav a {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.7rem 0;
+}
+.lg-nav nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* The coin rolls in front of the headline and behind the notes */
+.lg-track {
+  background: var(--sky, #fff);
+}
+.lg-track .ds-stage {
+  z-index: 1;
+}
+.lg-hero {
+  height: 100svh;
+  padding: clamp(6rem, 15svh, 9rem) var(--pad) 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lg h1 {
+  font-size: min(15.4vw, 32svh);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+}
+.lg h1 > span {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.05em;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.lg h1 > span > span {
+  display: inline-block;
+  animation: lg-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.lg h1 > span + span > span {
+  animation-delay: 0.1s;
+}
+@keyframes lg-rise {
+  from {
+    transform: translateY(115%);
+  }
+}
+.lg-offer {
+  position: relative;
+  z-index: 2;
+  width: 22rem;
+}
+.lg-offer p {
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.lg .ds-button {
+  min-height: 58px;
+  padding: 0 1.9rem;
+}
+
+.lg-beat {
+  position: relative;
+  z-index: 2;
+  height: 130svh;
+  padding: 0 var(--pad);
+}
+.lg #history {
+  scroll-margin-top: -14svh;
+}
+.lg-beat > div {
+  position: sticky;
+  top: 11svh;
+}
+.lg-beat h3 {
+  font-size: clamp(2.5rem, 5.8vw, 5.5rem);
+  line-height: 1;
+}
+.lg-beat .lg-years {
+  margin: 1rem 0 0.2rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* Operations: each line fills with colour as it reaches the middle of the screen */
+.lg-ops {
+  background: var(--rose);
+  color: var(--deep);
+  padding: clamp(5rem, 10vw, 10rem) var(--pad);
+}
+.lg-ops h2 {
+  max-width: 9em;
+}
+.lg-ops dl {
+  margin-top: clamp(3rem, 7vw, 6.5rem);
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+.lg-ops dl div {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0.75rem 3rem;
+  align-items: baseline;
+}
+.lg-ops dt {
+  font-family: var(--head);
+  font-size: clamp(1.85rem, 3.7vw, 3.5rem);
+  line-height: 1.05;
+}
+.lg-ops dd {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  max-width: 28rem;
+}
+
+.lg-owner {
+  background: var(--maroon);
+  color: #fff;
+  padding: clamp(6rem, 13vw, 13rem) var(--pad);
+}
+.lg-owner p {
+  max-width: 13em;
+  font-family: var(--head);
+  font-size: clamp(2.4rem, 6.2vw, 6rem);
+  line-height: 1.08;
+}
+.lg-owner footer {
+  margin-top: 2.5rem;
+  font-size: 1.125rem;
+  color: #f3d7da;
+}
+.lg-owner strong {
+  display: block;
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.lg-brands {
+  background: #fff;
+  padding: clamp(5rem, 9vw, 9rem) 0;
+}
+.lg-brands h2 {
+  padding: 0 var(--pad);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+.lg-brands ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.5em;
+  padding: 0 var(--pad);
+  margin-top: 1.5rem;
+  font-family: var(--head);
+  font-size: clamp(2.6rem, 7.6vw, 7.5rem);
+  line-height: 1.08;
+}
+.lg-brands li:nth-child(even) {
+  color: #b8606d;
+}
+
+.lg-contact {
+  background: var(--deep);
+  color: #fff;
+  --focus: var(--rose);
+  padding: clamp(4.5rem, 8vw, 8rem) var(--pad) 3.5rem;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1rem 4rem;
+  align-items: end;
+}
+.lg-call {
+  grid-column: 1 / -1;
+}
+.lg-contact h2 {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  color: var(--rose);
+}
+.lg-phone {
+  display: block;
+  width: fit-content;
+  margin: 0.5rem 0 1rem;
+  font-family: var(--head);
+  font-size: min(11.6vw, 12.5rem);
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.lg-phone:hover {
+  color: var(--rose);
+}
+.lg-contact address {
+  font-style: normal;
+  font-size: 1.375rem;
+}
+.lg-counter {
+  position: relative;
+  height: clamp(20rem, 34vw, 32rem);
+}
+.lg-spin {
+  cursor: pointer;
+}
+.lg-contact dl {
+  font-size: 1.25rem;
+  padding-bottom: 2rem;
+}
+.lg-contact dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+.lg-contact dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-pile {
+  margin-bottom: 1rem;
+}
+.lg-pile > div {
+  position: relative;
+  height: clamp(8rem, 100svh - 37rem, 19rem);
+}
+.lg-pile canvas {
+  display: block;
+}
+.lg-pile figcaption {
+  font-size: 1rem;
+  color: var(--soft);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* A name leaves before the next one arrives, so the coin never rolls over text */
+    .lg-beat {
+      view-timeline: --beat;
+    }
+    .lg-beat > div {
+      animation:
+        lg-in linear both,
+        lg-out linear forwards;
+      animation-timeline: --beat;
+      animation-range:
+        cover 26% cover 40%,
+        cover 60% cover 72%;
+    }
+    .lg-ops dl div {
+      animation: lg-light linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    .lg-brands li {
+      animation: lg-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .lg-brands li:nth-child(even) {
+      --from: 1.4em;
+    }
+  }
+}
+@keyframes lg-in {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+@keyframes lg-out {
+  to {
+    opacity: 0;
+    transform: translateY(-2rem);
+  }
+}
+@keyframes lg-light {
+  from {
+    color: #b3707a;
+    transform: translateX(6vw);
+  }
+}
+@keyframes lg-slide {
+  from {
+    transform: translateX(var(--from, -0.9em));
+  }
+}
+
+@media (max-width: 760px) {
+  .lg {
+    font-size: 1.0625rem;
+  }
+  .lg-nav > a {
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+  .lg h1 {
+    font-size: 21.5vw;
+  }
+  .lg-hero {
+    padding: 5.5rem var(--pad) 1.5rem;
+  }
+  .lg-offer {
+    width: auto;
+  }
+  .lg-offer p {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+  }
+  .lg-offer .ds-button {
+    width: 100%;
+  }
+  .lg-beat > div {
+    top: 9svh;
+  }
+  .lg-ops dl div,
+  .lg-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lg-contact address,
+  .lg-contact dl {
+    font-size: 1.0625rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg h1 > span > span {
+    animation: none;
+  }
+}
