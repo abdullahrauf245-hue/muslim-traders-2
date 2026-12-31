@@ -399,7 +399,7 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
         host
           .closest("[data-track]")!
           .querySelectorAll<HTMLElement>(".lg-beat > div"),
-        n => (n.offsetHeight + 34) / host.clientHeight
+        n => n.offsetHeight / host.clientHeight
       );
       const k = Math.min(7.1 / words[1].w, 1.35);
       words.forEach(({ mesh }, i) => {
@@ -455,7 +455,8 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
     );
     look.set(bay, lerp(outY, inY, walk), BACK);
     const c = Math.min(1.5, depth * 0.3);
-    const rest = inY - (c - 0.17) * inHalf * (1 - 2 * low);
+    // The lip sits above the note: measured, so the words have even space around them
+    const rest = inY - (c - 0.17) * inHalf * (1 - 2 * low) + 0.045;
     const top = lerp(-0.6, rest, walk); // it comes up from under the floor
     counter.position.set(bay, top - 0.04, inZ - c);
     counter.visible = walk > 0.3;
@@ -463,8 +464,11 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
       move.x += (pointer.x - move.x) * ease;
       move.y += (pointer.y - move.y) * ease;
     }
-    eye.x += move.x * lerp(1.1, 0.4, walk);
-    eye.y += move.y * 0.3;
+    // Inside, the view only slides sideways: a tilt would move the counter's
+    // edge, and with it the gap around the words
+    eye.x += move.x * lerp(1.1, 0.15, walk);
+    eye.y += move.y * 0.3 * (1 - walk);
+    look.x += move.x * 0.15 * walk;
     camera.position.copy(eye);
     camera.userData.placed = true;
     camera.lookAt(look.x, look.y, look.z);
@@ -523,8 +527,10 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
       ((pointer.inside && !still ? 34 : 0) - torch.intensity) *
       (1 - Math.exp(-5 * dt));
 
-    // Up close the torch would bleach the coin
-    coin.material.color.setScalar(0.88 - 0.013 * torch.intensity * walk);
+    // Up close the torch would bleach the coin, but only while it points there
+    const off = ray.angleTo(look.copy(coin.position).sub(camera.position));
+    const hit = 1 - THREE.MathUtils.smoothstep(off, 0.1, 0.35);
+    coin.material.color.setScalar(0.88 - 0.013 * torch.intensity * walk * hit);
 
     // The left lamp has a loose wire
     const flicker = still
