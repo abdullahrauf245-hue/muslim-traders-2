@@ -1,10 +1,11 @@
 import * as THREE from "three";
-import { lettering } from "./lettering";
+import { lettering, token } from "./lettering";
 import { Batch, useStage, type Build } from "./stage";
 import { partners } from "./parts";
 
 /* Shop: a closed shop in Chakwal after dark, the name lit above its shutter.
-   Scrolling rolls the shutter up, walks in, and passes the shelves year by year. */
+   Scrolling rolls the shutter up, walks in, and passes the shelves year by year.
+   The MT coin leads the way: in off the street, then along the counter. */
 
 const HALF = 3.6; // half the shop's width
 const TOP = 3.35; // where the shutter ends and the sign begins
@@ -330,6 +331,22 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
   counter.add(face, top);
   scene.add(counter);
 
+  /* The coin */
+  const coin = new THREE.Mesh(
+    token(1, 0.3, 10),
+    new THREE.MeshStandardMaterial({
+      color: "#f1eeec",
+      roughness: 0.45,
+      emissive: "#f1eeec",
+    })
+  );
+  coin.castShadow = true;
+  coin.rotation.order = "YXZ"; // roll first, then face where it is going
+  const glow = new THREE.PointLight("#fff0e0", 0, 7, 1.4);
+  scene.add(coin, glow);
+  let spin = 0; // turns still to come from clicks
+  if (!still) host.addEventListener("click", () => (spin += 2));
+
   /* Light: moon on the street, lamps on the sign, and the shop spilling out */
   scene.add(new THREE.HemisphereLight("#8d93ad", "#1d1412", 0.35));
   const wash = lamps.map(x => {
@@ -445,6 +462,43 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
     );
     camera.userData.placed = true;
     camera.lookAt(look.x, look.y, look.z);
+
+    // In off the street, through the door and up onto the counter
+    const k = step(s, 8, 70);
+    const seen = c * inHalf * aspect; // half the counter's width on screen
+    const ahead = stop(p, 6, 64);
+    // It waits beside the shop, wherever the screen's edge is
+    const edge = (fit - 1.2) * Math.tan((outside * Math.PI) / 360) * aspect;
+    const x0 = aspect < 1 ? -2.4 : -Math.min(HALF + 1.4, edge - 1);
+    const size = lerp(aspect < 1 ? 0.6 : 0.78, Math.min(0.2, seen * 0.36), k);
+    const came = still ? 1 : 1 - (1 - Math.min(t / 1.8, 1)) ** 3;
+    const goal =
+      bay + seen * (0.5 + 0.9 * (Math.max(ahead, 1) - Math.max(at, 1)));
+    const u = 1 - k;
+    coin.scale.setScalar(size);
+    const z = u * u * 1.7 + 2 * u * k * 1.3 + k * k * (inZ - c + 0.06);
+    const rise = step(k, 0.6, 1); // it keeps to the floor, then hops to the counter
+    coin.position.set(
+      u * u * (x0 - (1 - came) * 9) + k * k * goal,
+      lerp(0, inY - (c - 0.17) * inHalf * (1 - 2 * low), rise) +
+        size +
+        0.17 * Math.exp(-(((z - 0.3) / 0.6) ** 2)) + // over the doorstep
+        0.35 * Math.sin(Math.PI * rise),
+      z
+    );
+    spin *= Math.exp(-2.6 * dt);
+    const turns = 2 * came + 3 * k + 3 * Math.max(ahead - 1, 0) - spin;
+    coin.rotation.set(
+      still ? 0 : -pointer.y * 0.25,
+      0.7 * Math.sin(Math.PI * k) + (still ? 0 : pointer.x * 0.5),
+      -turns * Math.PI * 2
+    );
+    glow.position.copy(coin.position);
+    glow.position.y += size * 2.4;
+    glow.position.z += size * 3;
+    // On a phone the street fills the view, so out there it would show as a spot
+    glow.intensity = 16 * size ** 1.5 * (aspect < 1 ? k : 1);
+    coin.material.emissiveIntensity = aspect < 1 ? 0.45 * u : 0;
 
     // The cursor carries a torch
     torch.position.copy(camera.position);
