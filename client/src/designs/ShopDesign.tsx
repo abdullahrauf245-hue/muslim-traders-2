@@ -32,15 +32,9 @@ export default function ShopDesign() {
               <h1 className="lk-drawn">
                 <span>Muslim</span> <span>Traders</span>
               </h1>
-              <div className="lk-offer">
-                <p className="lg-slogan">A legacy of trust</p>
-                <p>
-                  Official PTC distributor in Chakwal. In business since 1988.
-                </p>
-                <a className="ds-button" href="#prices">
-                  See the price list
-                </a>
-              </div>
+              <p className="sr-only">
+                Official PTC distributor in Chakwal. In business since 1988.
+              </p>
             </div>
             <h2 className="sr-only" id="history">
               History

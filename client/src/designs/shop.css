@@ -633,17 +633,6 @@
   padding: 0 var(--pad);
   position: relative;
 }
-.lk-offer p {
-  font-size: 1.25rem;
-  line-height: 1.45;
-  font-weight: 500;
-}
-.lk-offer .lg-slogan {
-  font-family: var(--head);
-  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
-  line-height: 1.1;
-  white-space: nowrap;
-}
 .lk .lg-beat h3 {
   line-height: 1;
 }
@@ -672,34 +661,19 @@
   position: absolute;
   bottom: 100%;
 }
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .lk-offer {
-      animation: lg-out linear both;
-      animation-timeline: scroll();
-      animation-range: 0 16svh;
-    }
-  }
-}
-
 .lk-shop {
   --bg: #0b090a;
 }
 .lk-shop .lk-hero {
   display: grid;
   justify-items: center;
-  align-content: end;
   text-align: center;
-  padding-bottom: 20svh;
 }
 .lk-shop h1 {
   position: absolute;
   top: 16svh;
   font-size: min(11vw, 20svh);
   line-height: 0.98;
-}
-.lk-shop .lk-offer .ds-button {
-  margin-top: 1.25rem;
 }
 
 /* ── Below the scene ── */
@@ -720,27 +694,6 @@
   .lk-year {
     font-size: 35vw;
   }
-  .lk-shop .lk-hero {
-    padding-bottom: clamp(1.5rem, 7svh, 5rem);
-  }
-  .lk .lk-offer {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-  .lk .lk-offer .ds-button {
-    margin-top: 0.75rem;
-  }
-  .lk-shop .lk-offer {
-    align-items: center;
-  }
-}
-@media (max-aspect-ratio: 4/5) and (max-width: 600px) {
-  .lk .lk-offer .ds-button {
-    align-self: stretch;
-  }
 }
 @media (max-width: 900px) {
   .lk .lg-contact {
@@ -755,18 +708,6 @@
 @media (max-height: 520px) {
   .lk .lg-nav {
     padding-block: 0.4rem;
-  }
-  .lk .lk-offer p {
-    font-size: 1rem;
-  }
-  .lk .lk-offer .ds-button {
-    min-height: 48px;
-  }
-  .lk-shop .lk-hero {
-    padding-bottom: 7svh;
-  }
-  .lk-shop .lk-offer .ds-button {
-    margin-top: 0.5rem;
   }
   .lk .lg-beat > div {
     padding-bottom: 0.75rem;
