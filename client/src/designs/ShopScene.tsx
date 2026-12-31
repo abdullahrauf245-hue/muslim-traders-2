@@ -377,6 +377,9 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
   let low = 0.3; // share of the screen the notes need
   let gate = 0;
   let nudge = 0;
+  // Everything that travels shares one easing, so the coin never leaves the view
+  const move = { walk: 0, bay: 0, roll: 0, next: 0, x: 0, y: 0 };
+  let turned = 0;
   // Notes grow a line once the real font arrives
   document.fonts.ready.then(() => {
     set = 0;
@@ -410,9 +413,12 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
     const s = p * 520;
     const step = THREE.MathUtils.smootherstep;
     const open = step(s, 4, 52);
-    const walk = step(s, 26, 78);
-    const at = stop(p, 15, 78);
-    const bay = Math.max(at - 1, 0) * BAY;
+    const ease = still || !camera.userData.placed ? 1 : 1 - Math.exp(-6 * dt);
+    move.walk += (step(s, 26, 78) - move.walk) * ease;
+    move.bay += (Math.max(stop(p, 15, 78) - 1, 0) * BAY - move.bay) * ease;
+    move.roll += (step(s, 4, 44) - move.roll) * ease;
+    move.next += (Math.max(stop(p, 6, 78) - 1, 0) - move.next) * ease;
+    const { walk, bay } = move;
 
     // It rattles up a little when the cursor is on it
     const near = pointer.inside && !still && s < 4 && pointer.y < 0.25 ? 1 : 0;
@@ -431,8 +437,7 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
     camera.fov = THREE.MathUtils.lerp(outside, 56, walk);
     camera.updateProjectionMatrix();
     const fit = Math.max((HALF + 0.35) / (half * aspect), 3.95 / half);
-    // On a phone the shop stands high, with the words on the pavement below it
-    const outY = aspect < 1 ? TOP + 3.3 - fit * half * 0.8 : TOP - 0.05;
+    const outY = TOP + 0.2; // leaves room for the menu above the lamps
     // Inside, the shelves fill what the counter leaves free
     const inFit = 5.3 / (2 * inHalf * (1 - low));
     const inZ = Math.min(BACK + 0.9 + inFit, -0.9);
@@ -446,59 +451,61 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
     );
     look.set(bay, lerp(outY, inY, walk), BACK);
     const c = Math.min(1.5, depth * 0.3);
-    counter.position.set(
-      bay,
-      inY - (c - 0.17) * inHalf * (1 - 2 * low) - 0.04 - (1 - walk) * 3,
-      inZ - c
-    );
+    const rest = inY - (c - 0.17) * inHalf * (1 - 2 * low);
+    const top = lerp(-0.6, rest, walk); // it comes up from under the floor
+    counter.position.set(bay, top - 0.04, inZ - c);
     counter.visible = walk > 0.3;
     if (!still) {
-      eye.x += pointer.x * THREE.MathUtils.lerp(1.1, 0.4, walk);
-      eye.y += pointer.y * 0.3;
+      move.x += (pointer.x - move.x) * ease;
+      move.y += (pointer.y - move.y) * ease;
     }
-    camera.position.lerp(
-      eye,
-      still || !camera.userData.placed ? 1 : 1 - Math.exp(-6 * dt)
-    );
+    eye.x += move.x * lerp(1.1, 0.4, walk);
+    eye.y += move.y * 0.3;
+    camera.position.copy(eye);
     camera.userData.placed = true;
     camera.lookAt(look.x, look.y, look.z);
 
-    // In off the street, through the door and up onto the counter
-    const k = step(s, 8, 70);
+    // It rolls along the pavement to the door, then goes in ahead of the camera
+    // until the counter comes up under it
+    const { roll: k, next } = move;
     const seen = c * inHalf * aspect; // half the counter's width on screen
-    const ahead = stop(p, 6, 64);
     // It waits beside the shop, wherever the screen's edge is
-    const edge = (fit - 1.2) * Math.tan((outside * Math.PI) / 360) * aspect;
+    const edge = (fit - 1.2) * half * aspect;
     const x0 = aspect < 1 ? -2.4 : -Math.min(HALF + 1.4, edge - 1);
-    const size = lerp(aspect < 1 ? 0.6 : 0.78, Math.min(0.2, seen * 0.36), k);
-    const came = still ? 1 : 1 - (1 - Math.min(t / 1.8, 1)) ** 3;
-    const goal =
-      bay + seen * (0.5 + 0.9 * (Math.max(ahead, 1) - Math.max(at, 1)));
-    const u = 1 - k;
+    const size = lerp(
+      aspect < 1 ? 0.6 : 0.78,
+      Math.min(0.2, seen * 0.36),
+      walk
+    );
+    const came = still ? 1 : 1 - (1 - Math.min(t / 2.4, 1)) ** 3;
     coin.scale.setScalar(size);
-    const z = u * u * 1.7 + 2 * u * k * 1.3 + k * k * (inZ - c + 0.06);
-    const rise = step(k, 0.6, 1); // it keeps to the floor, then hops to the counter
     coin.position.set(
-      u * u * (x0 - (1 - came) * 9) + k * k * goal,
-      lerp(0, inY - (c - 0.17) * inHalf * (1 - 2 * low), rise) +
-        size +
-        0.17 * Math.exp(-(((z - 0.3) / 0.6) ** 2)) + // over the doorstep
-        0.35 * Math.sin(Math.PI * rise),
-      z
+      lerp(x0 - (1 - came) * 9, bay + seen * 0.5, k) +
+        seen * 0.25 * Math.sin(Math.PI * (next % 1)),
+      (top + Math.sqrt(top * top + 0.04)) / 2 + size,
+      camera.position.z - lerp(fit - 1.2, c - 0.06, walk)
     );
     spin *= Math.exp(-2.6 * dt);
-    const turns = 2 * came + 3 * k + 3 * Math.max(ahead - 1, 0) - spin;
+    // Whole turns between stops, so MT always comes to rest upright. A fast
+    // scroll must not spin it faster than the eye can follow
+    const left = 2 * came + k + walk + next - spin - turned;
+    const most = still ? Infinity : 1.3 * dt;
+    turned += THREE.MathUtils.clamp(
+      left * (still ? 1 : 1 - Math.exp(-9 * dt)),
+      -most,
+      most
+    );
     coin.rotation.set(
-      still ? 0 : -pointer.y * 0.25,
-      0.7 * Math.sin(Math.PI * k) + (still ? 0 : pointer.x * 0.5),
-      -turns * Math.PI * 2
+      -move.y * 0.25,
+      0.5 * Math.sin(Math.PI * walk) + move.x * 0.5,
+      -turned * Math.PI * 2
     );
     glow.position.copy(coin.position);
     glow.position.y += size * 2.4;
     glow.position.z += size * 3;
     // On a phone the street fills the view, so out there it would show as a spot
-    glow.intensity = 16 * size ** 1.5 * (aspect < 1 ? k : 1);
-    coin.material.emissiveIntensity = aspect < 1 ? 0.45 * u : 0;
+    glow.intensity = 16 * size ** 1.5 * (aspect < 1 ? walk : 1);
+    coin.material.emissiveIntensity = aspect < 1 ? 0.45 * (1 - walk) : 0;
 
     // The cursor carries a torch
     torch.position.copy(camera.position);
@@ -511,6 +518,9 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
     torch.intensity +=
       ((pointer.inside && !still ? 34 : 0) - torch.intensity) *
       (1 - Math.exp(-5 * dt));
+
+    // Up close the torch would bleach the coin
+    coin.material.color.setScalar(0.88 - 0.013 * torch.intensity * walk);
 
     // The left lamp has a loose wire
     const flicker = still
