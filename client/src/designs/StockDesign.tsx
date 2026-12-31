@@ -14,6 +14,11 @@ import StockScene from "./StockScene";
 export default function StockDesign() {
   return (
     <Page theme="stock">
+      <link
+        rel="stylesheet"
+        precedence="default"
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Big+Shoulders+Stencil:wght@600..900&display=swap"
+      />
       <section className="ds-track" data-track>
         <div className="ds-stage">
           <StockScene />

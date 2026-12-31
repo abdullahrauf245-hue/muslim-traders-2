@@ -30,6 +30,11 @@ export default function RatesDesign() {
   };
   return (
     <Page theme="rates">
+      <link
+        rel="stylesheet"
+        precedence="default"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"
+      />
       <section className="rates-hero">
         <div className="rates-copy">
           <h1>Every rate on one board</h1>

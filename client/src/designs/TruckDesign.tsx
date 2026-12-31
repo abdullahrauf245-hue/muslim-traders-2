@@ -49,6 +49,11 @@ export default function TruckDesign() {
   const open = openNow(new Date());
   return (
     <div className="ds tk" style={{ "--board": board } as React.CSSProperties}>
+      <link
+        rel="stylesheet"
+        precedence="default"
+        href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&family=Lalezar&family=Noto+Nastaliq+Urdu:wght@700&display=swap"
+      />
       <header className="tk-nav">
         <a href="#top">Muslim Traders</a>
         <nav aria-label="Main">

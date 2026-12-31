@@ -21,7 +21,164 @@ export interface Tick {
   p: number;
 }
 
-export type Build = (stage: Stage) => (tick: Tick) => void;
+/** The frame function may return false when nothing moved, so nothing is drawn. */
+export type Build = (stage: Stage) => (tick: Tick) => void | boolean;
+
+function mount(host: HTMLElement, build: Build) {
+  let renderer: THREE.WebGLRenderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance", // laptops with two GPUs use the fast one
+    });
+  } catch {
+    return; // No WebGL: the page still reads, only the scene is missing.
+  }
+  let ratio = Math.min(devicePixelRatio, 1.5);
+  renderer.setPixelRatio(ratio);
+  // Reading back shader logs stalls the page, so only do it while developing
+  renderer.debug.checkShaderErrors = import.meta.env.DEV;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const env = pmrem.fromScene(new RoomEnvironment(), 0.04);
+  scene.environment = env.texture;
+  pmrem.dispose();
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.5, 200);
+  const pointer = { x: 0, y: 0, inside: false };
+  const track = host.closest<HTMLElement>("[data-track]");
+
+  const resize = () => {
+    const { clientWidth: w, clientHeight: h } = host;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
+  resize();
+  const frame = build({ scene, camera, renderer, host, pointer, still });
+
+  const progress = () => {
+    if (!track) return 0;
+    const r = track.getBoundingClientRect();
+    return THREE.MathUtils.clamp(-r.top / (r.height - innerHeight), 0, 1);
+  };
+
+  let p = progress();
+  let t = 0;
+  let last = performance.now();
+  let raf = 0;
+  let visible = true;
+  let ready = false;
+  const draw = (now: number, force = true) => {
+    const dt = still ? 10 : Math.min((now - last) / 1000, 0.1);
+    last = now;
+    t += dt;
+    p = still ? progress() : THREE.MathUtils.damp(p, progress(), 6, dt);
+    if (frame({ t, dt, p }) !== false || force) renderer.render(scene, camera);
+  };
+  let force = true;
+  let slow = 0;
+  const loop = (now: number) => {
+    // Draws fewer pixels if this machine keeps missing frames
+    const gap = now - last;
+    if (gap < 100) slow = Math.max(0, slow + (gap > 21 ? 2 : -1));
+    if (slow > 40 && ratio > 1) {
+      slow = 0;
+      ratio = Math.max(1, ratio * 0.82);
+      renderer.setPixelRatio(ratio);
+      force = true;
+    }
+    draw(now, force);
+    force = false;
+    raf = requestAnimationFrame(loop);
+  };
+  const redraw = () => still && ready && draw(performance.now());
+
+  const play = () => {
+    cancelAnimationFrame(raf);
+    if (visible && ready && !still) {
+      last = performance.now();
+      force = true;
+      raf = requestAnimationFrame(loop);
+    }
+  };
+  const io = new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    play();
+  });
+  io.observe(host);
+  const ro = new ResizeObserver(() => {
+    resize();
+    if (ready) draw(performance.now());
+  });
+  ro.observe(host);
+
+  // Shaders compile in the background, so the page never freezes for them
+  let gone = false;
+  renderer.compileAsync(scene, camera).then(() => {
+    if (gone) return;
+    ready = true;
+    draw(performance.now());
+    play();
+  });
+
+  const move = (e: PointerEvent) => {
+    const r = host.getBoundingClientRect();
+    pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    pointer.y = -(((e.clientY - r.top) / r.height) * 2 - 1);
+    pointer.inside = true;
+    redraw();
+  };
+  const leave = () => {
+    pointer.inside = false;
+    redraw();
+  };
+  host.addEventListener("pointermove", move);
+  host.addEventListener("pointerdown", move);
+  host.addEventListener("pointerleave", leave);
+  host.addEventListener("stage:redraw", redraw);
+  addEventListener("scroll", redraw, { passive: true });
+
+  return () => {
+    gone = true;
+    cancelAnimationFrame(raf);
+    io.disconnect();
+    ro.disconnect();
+    host.removeEventListener("pointermove", move);
+    host.removeEventListener("pointerdown", move);
+    host.removeEventListener("pointerleave", leave);
+    host.removeEventListener("stage:redraw", redraw);
+    removeEventListener("scroll", redraw);
+    scene.traverse(o => {
+      if (!(o instanceof THREE.Mesh)) return;
+      o.geometry.dispose();
+      for (const m of [o.material].flat()) {
+        m.map?.dispose();
+        m.dispose();
+      }
+    });
+    env.dispose();
+    renderer.dispose();
+    renderer.domElement.remove();
+  };
+}
+
+/** Returns a check that is true while any of its numbers is still changing. */
+export function motion() {
+  let before: number[] = [];
+  return (...now: number[]) => {
+    const moved = now.some((v, i) => !(Math.abs(v - before[i]) < 1e-4));
+    if (moved) before = now;
+    return moved;
+  };
+}
 
 /** Mounts a three.js scene in the returned ref and cleans it up on unmount. */
 export function useStage(build: Build) {
@@ -29,115 +186,27 @@ export function useStage(build: Build) {
 
   useEffect(() => {
     const host = ref.current!;
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    } catch {
-      return; // No WebGL: the page still reads, only the scene is missing.
-    }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
-    renderer.toneMapping = THREE.NeutralToneMapping;
-    host.appendChild(renderer.domElement);
-
-    const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04);
-    scene.environment = env.texture;
-    pmrem.dispose();
-
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const camera = new THREE.PerspectiveCamera(28, 1, 0.5, 200);
-    const pointer = { x: 0, y: 0, inside: false };
-    const track = host.closest<HTMLElement>("[data-track]");
-
-    const resize = () => {
-      const { clientWidth: w, clientHeight: h } = host;
-      renderer.setSize(w, h);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+    let stop: (() => void) | undefined;
+    const start = () => {
+      near.disconnect();
+      clearTimeout(wait);
+      stop ??= mount(host, build);
     };
-    resize();
-    const frame = build({ scene, camera, renderer, host, pointer, still });
-
-    const progress = () => {
-      if (!track) return 0;
-      const r = track.getBoundingClientRect();
-      return THREE.MathUtils.clamp(-r.top / (r.height - innerHeight), 0, 1);
-    };
-
-    let p = progress();
-    let t = 0;
-    let last = performance.now();
-    let raf = 0;
-    let visible = true;
-    const draw = (now: number) => {
-      const dt = still ? 10 : Math.min((now - last) / 1000, 0.1);
-      last = now;
-      t += dt;
-      p = still ? progress() : THREE.MathUtils.damp(p, progress(), 6, dt);
-      frame({ t, dt, p });
-      renderer.render(scene, camera);
-    };
-    const loop = (now: number) => {
-      draw(now);
-      raf = requestAnimationFrame(loop);
-    };
-    const redraw = () => still && draw(performance.now());
-
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      cancelAnimationFrame(raf);
-      if (visible && !still) {
-        last = performance.now();
-        raf = requestAnimationFrame(loop);
-      }
-    });
-    io.observe(host);
-    const ro = new ResizeObserver(() => {
-      resize();
-      draw(performance.now());
-    });
-    ro.observe(host);
-
-    const move = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect();
-      pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
-      pointer.y = -(((e.clientY - r.top) / r.height) * 2 - 1);
-      pointer.inside = true;
-      redraw();
-    };
-    const leave = () => {
-      pointer.inside = false;
-      redraw();
-    };
-    host.addEventListener("pointermove", move);
-    host.addEventListener("pointerdown", move);
-    host.addEventListener("pointerleave", leave);
-    host.addEventListener("stage:redraw", redraw);
-    addEventListener("scroll", redraw, { passive: true });
-
+    // The scene on screen starts at once; the others once the page has settled,
+    // or sooner if the visitor scrolls to them.
+    const near = new IntersectionObserver(
+      ([e]) => e.isIntersecting && start(),
+      { rootMargin: "50% 0px" }
+    );
+    near.observe(host);
+    const wait = setTimeout(
+      start,
+      4000 + host.getBoundingClientRect().top / 8
+    );
     return () => {
-      cancelAnimationFrame(raf);
-      io.disconnect();
-      ro.disconnect();
-      host.removeEventListener("pointermove", move);
-      host.removeEventListener("pointerdown", move);
-      host.removeEventListener("pointerleave", leave);
-      host.removeEventListener("stage:redraw", redraw);
-      removeEventListener("scroll", redraw);
-      scene.traverse(o => {
-        if (!(o instanceof THREE.Mesh)) return;
-        o.geometry.dispose();
-        for (const m of [o.material].flat()) {
-          m.map?.dispose();
-          m.dispose();
-        }
-      });
-      env.dispose();
-      renderer.dispose();
-      renderer.domElement.remove();
+      near.disconnect();
+      clearTimeout(wait);
+      stop?.();
     };
     // The scene is built once; live values reach it through refs.
     // eslint-disable-next-line react-hooks/exhaustive-deps

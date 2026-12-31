@@ -125,6 +125,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-transparent overflow-x-hidden relative">
+      <link
+        rel="stylesheet"
+        precedence="default"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..900;1,500..900&display=swap"
+      />
       {/* Paper grain over the whole desk */}
       <div className="grain-overlay" aria-hidden="true" />
 

@@ -16,6 +16,11 @@ const { stock, wholesale, retail, trade } = operations;
 export default function RouteDesign() {
   return (
     <Page theme="route">
+      <link
+        rel="stylesheet"
+        precedence="default"
+        href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500..800&family=Hanken+Grotesk:wght@400..700&display=swap"
+      />
       <section className="ds-track" data-track>
         <div className="ds-stage">
           <RouteScene />
