@@ -222,7 +222,7 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
   for (const y of [0.12, 2.6])
     trim.add(box(HALF * 2 + 1.66, 0.12, 0.46), "#cfcac8", [0, TOP + y, 0.18]);
   // Lamps on arms over the sign
-  const lamps = [-2.7, 0, 2.7];
+  const lamps = [-2.2, 0, 2.2];
   const arm = new THREE.TorusGeometry(0.42, 0.025, 8, 20, Math.PI * 0.75);
   const shade = new THREE.CylinderGeometry(0.06, 0.27, 0.26, 24, 1, true);
   for (const x of lamps) {
