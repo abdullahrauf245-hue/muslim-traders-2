@@ -1,12 +1,11 @@
-import type { ReactNode } from "react";
 import { openNow } from "./hours";
 import { hours, operations, partners, PHONE, TEL } from "./parts";
 
 const { retail, wholesale, stock, trade } = operations;
 const ptc = partners[partners.length - 1];
 
-/** Everything after the price list; `counter` sits beside the opening hours. */
-export default function Sections({ counter }: { counter?: ReactNode }) {
+/** Everything after the price list. */
+export default function Sections() {
   const open = openNow(new Date());
   return (
     <>
@@ -49,7 +48,6 @@ export default function Sections({ counter }: { counter?: ReactNode }) {
           </a>
           <address>Mohallah Eid Gah, Chakwal, Pakistan</address>
         </div>
-        {counter && <div className="lg-counter">{counter}</div>}
         <dl>
           {hours.map(h => (
             <div key={h.day}>

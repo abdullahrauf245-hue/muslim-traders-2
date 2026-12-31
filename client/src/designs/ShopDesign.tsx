@@ -1,28 +1,18 @@
 import { lazy, Suspense, type ComponentType } from "react";
-import { partners } from "../parts";
-import PriceBoard from "../PriceBoard";
-import Sections from "../Sections";
-import "../designs.css";
-import "../legacy.css";
-import "./look.css";
+import { partners } from "./parts";
+import PriceBoard from "./PriceBoard";
+import Sections from "./Sections";
+import "./shop.css";
 
-type Name = "shop" | "carved" | "cartons";
+// The words load first; if the scene cannot load, the page still reads in full
+const ShopScene = lazy<ComponentType>(() =>
+  import("./ShopScene").catch(() => ({ default: () => null }))
+);
 
-// The words load first; if a scene cannot load, the page still reads in full
-const scene = (load: () => Promise<{ default: ComponentType }>) =>
-  lazy(() => load().catch(() => ({ default: () => null })));
-
-const scenes = {
-  shop: scene(() => import("./ShopScene")),
-  carved: scene(() => import("./CarvedScene")),
-  cartons: scene(() => import("./CartonScene")),
-};
-
-/** One page, three looks: the scene draws the name and the years the text spells out. */
-export default function Look({ name }: { name: Name }) {
-  const Scene = scenes[name];
+/** The homepage: the scene draws the name and the years the text spells out. */
+export default function ShopDesign() {
   return (
-    <div className={`ds lg lk lk-${name}`}>
+    <div className="ds lg lk lk-shop">
       <header className="lg-nav">
         <nav aria-label="Main">
           <a href="#prices">Prices</a>
@@ -34,7 +24,7 @@ export default function Look({ name }: { name: Name }) {
         <section className="ds-track lk-track" data-track>
           <div className="ds-stage">
             <Suspense fallback={null}>
-              <Scene />
+              <ShopScene />
             </Suspense>
           </div>
           <div className="ds-beats">

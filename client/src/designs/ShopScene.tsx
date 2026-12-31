@@ -1,8 +1,7 @@
 import * as THREE from "three";
-import { lettering } from "../coin";
-import { Batch, useStage, type Build } from "../stage";
-import { partners } from "../parts";
-import { stop } from "./layout";
+import { lettering } from "./lettering";
+import { Batch, useStage, type Build } from "./stage";
+import { partners } from "./parts";
 
 /* Shop: a closed shop in Chakwal after dark, the name lit above its shutter.
    Scrolling rolls the shutter up, walks in, and passes the shelves year by year. */
@@ -11,6 +10,18 @@ const HALF = 3.6; // half the shop's width
 const TOP = 3.35; // where the shutter ends and the sign begins
 const BAY = 5.4; // one stretch of shelving
 const BACK = -9;
+
+/**
+ * Which stop the scroll is at: 0 for the name, 1 to 4 for the partners, and in
+ * between while moving on. The spans match the notes' fades in shop.css.
+ */
+function stop(p: number, from = 15, to = 70) {
+  const s = p * 520; // the track scrolls 4 notes of 130svh
+  let at = 0;
+  for (let k = 0; k < 4; k++)
+    at += THREE.MathUtils.smootherstep(s, 130 * k + from, 130 * k + to);
+  return at;
+}
 
 /** Ribbed steel, hung from its top edge at y = 0. */
 function shutter() {

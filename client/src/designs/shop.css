@@ -1,0 +1,793 @@
+/* The shop: one page in black, maroon and white, set in Cinzel. */
+.ds {
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  position: relative;
+}
+.ds h1,
+.ds h2,
+.ds h3 {
+  font-family: var(--head);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.ds h1 {
+  font-size: clamp(2.6rem, 5.4vw, 5.25rem);
+  line-height: 1;
+  font-weight: var(--head-weight);
+}
+.ds h2 {
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: var(--head-weight);
+}
+.ds h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: var(--head-weight);
+}
+.ds p {
+  max-width: 38rem;
+  text-wrap: pretty;
+}
+.ds :focus-visible {
+  outline: 3px solid var(--focus, var(--accent));
+  outline-offset: 3px;
+}
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  white-space: nowrap;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--round);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.ds-button:hover {
+  background: var(--accent-deep);
+}
+.ds-button:active {
+  transform: scale(0.97);
+}
+
+/* Scroll scene: the stage stays put while the notes pass over it */
+.ds-track {
+  position: relative;
+}
+.ds-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.ds-canvas {
+  position: absolute;
+  inset: 0;
+}
+.ds-canvas canvas {
+  display: block;
+}
+.ds-beats {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.ds-beats a {
+  pointer-events: auto;
+}
+
+/* Sections */
+.ds-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.ds input {
+  height: 52px;
+  padding: 0 1.1rem;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  background: var(--field);
+  border: 1.5px solid var(--line);
+  border-radius: var(--round);
+}
+.ds input {
+  flex: 1 1 15rem;
+  min-width: 0;
+}
+.ds input::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.ds-seg {
+  display: inline-flex;
+  padding: 4px;
+  gap: 2px;
+  background: var(--field);
+  border: 1.5px solid var(--line);
+  border-radius: var(--round);
+}
+.ds-seg button {
+  min-height: 41px;
+  padding: 0 1.05rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: calc(var(--round) - 4px);
+}
+.ds-seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.ds-empty {
+  padding: 3rem 0;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+/* ── Phones and tablets ── */
+@media (max-width: 860px) {
+  .ds-seg {
+    width: 100%;
+  }
+  .ds-seg button {
+    flex: 1;
+    padding: 0 0.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds * {
+    transition: none !important;
+  }
+}
+
+/* ── Price board ── */
+.pb-prices {
+  --ink: var(--pb-ink);
+  --soft: var(--pb-ink);
+  --bg: var(--pb-bg);
+  --field: var(--pb-field);
+  --line: transparent;
+  --round: var(--pb-round);
+  background: var(--pb-bg);
+  color: var(--pb-ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(4rem, 8vw, 7.5rem) var(--pad);
+}
+.pb-prices .ds-button {
+  background: var(--pb-on);
+  color: var(--pb-on-ink, #fff);
+}
+.pb-board {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+}
+.pb-board h2 {
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 1.05;
+  color: var(--pb-title);
+}
+.ds .pb-big {
+  max-width: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.12em;
+  font-family: var(--head);
+  font-size: min(clamp(5rem, 12vw, 11.5rem), 34svh);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.pb-big > span:first-child {
+  font-size: 0.36em;
+}
+.pb-roll {
+  display: inline-flex;
+}
+.pb-digit {
+  height: 1.05em;
+  margin-inline: -0.03em;
+  overflow: hidden;
+}
+.pb-digit > span {
+  display: block;
+  transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pb-digit > span > span {
+  display: block;
+  height: 1.05em;
+}
+.pb-figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  max-width: 36rem;
+}
+.pb-figures button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0.75rem 1.1rem;
+  text-align: left;
+  border-radius: var(--pb-round);
+  background: var(--pb-field);
+  font-size: 1rem;
+  line-height: 1.3;
+  transition: background 0.18s;
+}
+.pb-figures button:hover,
+.pb-list li button:hover {
+  background: var(--pb-field-hover);
+}
+.pb-figures button[aria-pressed="true"],
+.pb-list li button[aria-pressed="true"],
+.pb-prices .ds-seg button[aria-pressed="true"] {
+  background: var(--pb-on);
+  color: var(--pb-on-ink, #fff);
+}
+.pb-figures strong,
+.pb-list strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pb-confirm {
+  margin-top: 1.25rem;
+  font-size: 1.0625rem;
+}
+.pb-confirm a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pb-confirm a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.pb-list .ds-tools {
+  margin: 0 0 1rem;
+}
+.pb-list li button {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.4rem 1.1rem;
+  text-align: left;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  border-radius: var(--pb-round);
+  transition: background 0.18s;
+}
+@media (max-width: 760px) {
+  .pb-prices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .pb-board {
+    position: static;
+  }
+  .ds .pb-big {
+    font-size: 20vw;
+  }
+  .pb-list .ds-seg {
+    width: 100%;
+  }
+  .pb-figures button {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-digit > span {
+    transition: none;
+  }
+}
+
+/* ── Colours, type and sections ── */
+/* Past 1920px everything grows with the screen instead of leaving it empty */
+:root:has(.lg) {
+  font-size: max(100%, 0.833vw);
+}
+.lg {
+  --maroon: #7a1230;
+  --black: #161314;
+  --bg: var(--black);
+  --ink: #fff;
+  --soft: #d9d2d4;
+  --accent: #fff;
+  --on-accent: var(--black);
+  --accent-deep: #e6dcdf;
+  --focus: #fff;
+  --round: 999px;
+  --head: "Cinzel", serif;
+  --head-weight: 700;
+  --body: "Plus Jakarta Sans", sans-serif;
+  /* Shared price board */
+  --pb-bg: #fff;
+  --pb-ink: var(--black);
+  --pb-title: var(--maroon);
+  --pb-field: #f2eeef;
+  --pb-field-hover: #e5dcdf;
+  --pb-on: var(--maroon);
+  --pb-round: 18px;
+  font-size: 1.125rem;
+  overflow-x: clip;
+}
+.lg .pb-prices {
+  --focus: var(--maroon);
+}
+.lg ::selection {
+  background: var(--maroon);
+  color: #fff;
+}
+.lg h2 {
+  font-size: clamp(2.1rem, 4.6vw, 4.5rem);
+  line-height: 1.02;
+}
+
+.lg-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 1.25rem var(--pad);
+}
+.lg-nav nav {
+  display: flex;
+  gap: clamp(1rem, 2.6vw, 2.5rem);
+}
+.lg-nav nav a {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.7rem 0;
+}
+.lg-nav nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.lg .ds-button {
+  min-height: 58px;
+  padding: 0 1.9rem;
+}
+
+.lg-beat {
+  position: relative;
+  z-index: 2;
+  height: 130svh;
+  padding: 0 var(--pad);
+}
+.lg #history {
+  scroll-margin-top: -14svh;
+}
+.lg-beat > div {
+  position: sticky;
+  top: 11svh;
+}
+.lg-beat h3 {
+  font-size: clamp(2rem, 4.6vw, 4.5rem);
+  line-height: 1;
+}
+.lg-beat .lg-years {
+  margin: 1rem 0 0.2rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+/* Operations: each line fills with colour as it reaches the middle of the screen */
+.lg-ops {
+  background: var(--maroon);
+  color: #fff;
+  padding: clamp(5rem, 10vw, 10rem) var(--pad);
+}
+.lg-ops h2 {
+  max-width: 9em;
+}
+.lg-ops dl {
+  margin-top: clamp(3rem, 7vw, 6.5rem);
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+.lg-ops dl div {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0.75rem 3rem;
+  align-items: baseline;
+}
+.lg-ops dt {
+  font-family: var(--head);
+  font-size: clamp(1.5rem, 2.9vw, 2.9rem);
+  line-height: 1.12;
+}
+.lg-ops dd {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  max-width: 28rem;
+}
+
+.lg-owner {
+  background: var(--black);
+  color: #fff;
+  padding: clamp(6rem, 13vw, 13rem) var(--pad);
+}
+.lg-owner p {
+  max-width: 15em;
+  font-family: var(--head);
+  font-size: clamp(1.9rem, 4.9vw, 4.9rem);
+  line-height: 1.16;
+}
+.lg-owner footer {
+  margin-top: 2.5rem;
+  font-size: 1.125rem;
+  color: var(--soft);
+}
+.lg-owner strong {
+  display: block;
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.lg-brands {
+  background: #fff;
+  color: var(--black);
+  padding: clamp(5rem, 9vw, 9rem) 0;
+}
+.lg-brands h2 {
+  padding: 0 var(--pad);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+.lg-brands ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.5em;
+  padding: 0 var(--pad);
+  margin-top: 1.5rem;
+  font-family: var(--head);
+  font-size: clamp(2rem, 6.2vw, 6.2rem);
+  line-height: 1.14;
+}
+.lg-brands li:nth-child(even) {
+  color: var(--maroon);
+}
+
+.lg-contact {
+  background: var(--maroon);
+  color: #fff;
+  padding: clamp(4.5rem, 8vw, 8rem) var(--pad) 3.5rem;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1rem 4rem;
+  align-items: end;
+}
+.lg-call {
+  grid-column: 1 / -1;
+}
+.lg-contact h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.6rem);
+}
+.lg-phone {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  width: fit-content;
+  margin: 0.5rem 0 1rem;
+  font-family: var(--head);
+  font-size: min(9.6vw, 11rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+.lg-phone:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+}
+.lg-contact address {
+  font-style: normal;
+  font-size: 1.375rem;
+}
+.lg-contact dl {
+  font-size: 1.25rem;
+  padding-bottom: 2rem;
+}
+.lg-contact dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+.lg-contact dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* A name leaves before the next one arrives */
+    .lg-beat {
+      view-timeline: --beat;
+    }
+    .lg-beat > div {
+      animation:
+        lg-in linear both,
+        lg-out linear forwards;
+      animation-timeline: --beat;
+      animation-range:
+        cover 26% cover 40%,
+        cover 60% cover 72%;
+    }
+    .lg-ops dl div {
+      animation: lg-light linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+    .lg-brands li {
+      animation: lg-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    .lg-brands li:nth-child(even) {
+      --from: 1.4em;
+    }
+  }
+}
+@keyframes lg-in {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+@keyframes lg-out {
+  to {
+    opacity: 0;
+    transform: translateY(-2rem);
+  }
+}
+@keyframes lg-light {
+  from {
+    color: #c58a9b;
+    transform: translateX(6vw);
+  }
+}
+@keyframes lg-slide {
+  from {
+    transform: translateX(var(--from, -0.9em));
+  }
+}
+
+.lg-contact :is(dt, dd) {
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .lg-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .lg {
+    font-size: 1.0625rem;
+  }
+  .lg-beat > div {
+    top: 9svh;
+  }
+  .lg-ops dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lg-contact address,
+  .lg-contact dl {
+    font-size: 1.0625rem;
+  }
+}
+@media (max-width: 359px) {
+  .lg-contact dl {
+    font-size: 0.95rem;
+  }
+}
+/* Phones on their side */
+@media (max-height: 520px) {
+  .lg-ops,
+  .lg-owner,
+  .lg-brands,
+  .lg-contact {
+    padding-block: 3.5rem;
+  }
+}
+
+/* ── Shop front and shelves ── */
+.lk h1 > span {
+  display: block;
+}
+/* The scene draws these words itself once it is ready */
+.lk-drawn {
+  transition: opacity 0.4s;
+}
+.lk-track:has([data-ready]) .lk-drawn {
+  opacity: 0;
+}
+.lk-hero {
+  height: 100svh;
+  padding: 0 var(--pad);
+  position: relative;
+}
+.lk-offer p {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.lk-offer .lg-slogan {
+  font-family: var(--head);
+  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.lk .lg-beat h3 {
+  line-height: 1;
+}
+.lk-year {
+  display: block;
+  width: fit-content;
+  font-size: min(25vw, 40svh);
+  line-height: 0.95;
+}
+.lk-partner {
+  display: block;
+  font-size: clamp(1.6rem, 3.4vw, 3.4rem);
+}
+
+/* The notes are read on the front of the counter */
+.lk-shop .lg-beat {
+  display: flex;
+  align-items: flex-end;
+}
+.lk-shop .lg-beat > div {
+  top: auto;
+  bottom: 0;
+  padding-bottom: clamp(1.25rem, 5svh, 3rem);
+}
+.lk-shop .lk-year {
+  position: absolute;
+  bottom: 100%;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lk-offer {
+      animation: lg-out linear both;
+      animation-timeline: scroll();
+      animation-range: 0 16svh;
+    }
+  }
+}
+
+.lk-shop {
+  --bg: #0b090a;
+}
+.lk-shop .lk-hero {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  text-align: center;
+  padding-bottom: 20svh;
+}
+.lk-shop h1 {
+  position: absolute;
+  top: 16svh;
+  font-size: min(11vw, 20svh);
+  line-height: 0.98;
+}
+.lk-shop .lk-offer .ds-button {
+  margin-top: 1.25rem;
+}
+
+/* ── Below the scene ── */
+.lk .lg-contact {
+  align-items: start;
+  grid-template-columns: 1.4fr 1fr;
+}
+.lk .lg-call {
+  grid-column: auto;
+}
+.lk .lg-phone {
+  font-size: min(5.6vw, 6.5rem);
+}
+
+/* ── Sizes ── */
+/* Upright phones and tablets */
+@media (max-aspect-ratio: 4/5) {
+  .lk-year {
+    font-size: 35vw;
+  }
+  .lk-shop .lk-hero {
+    padding-bottom: clamp(1.5rem, 7svh, 5rem);
+  }
+  .lk .lk-offer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .lk .lk-offer .ds-button {
+    margin-top: 0.75rem;
+  }
+  .lk-shop .lk-offer {
+    align-items: center;
+  }
+}
+@media (max-aspect-ratio: 4/5) and (max-width: 600px) {
+  .lk .lk-offer .ds-button {
+    align-self: stretch;
+  }
+}
+@media (max-width: 900px) {
+  .lk .lg-contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .lk .lg-phone {
+    font-size: min(9.6vw, 5rem);
+  }
+}
+/* Phones on their side */
+@media (max-height: 520px) {
+  .lk .lg-nav {
+    padding-block: 0.4rem;
+  }
+  .lk .lk-offer p {
+    font-size: 1rem;
+  }
+  .lk .lk-offer .ds-button {
+    min-height: 48px;
+  }
+  .lk-shop .lk-hero {
+    padding-bottom: 7svh;
+  }
+  .lk-shop .lk-offer .ds-button {
+    margin-top: 0.5rem;
+  }
+  .lk .lg-beat > div {
+    padding-bottom: 0.75rem;
+  }
+  .lk .lg-beat .lg-years {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+  }
+  .lk-partner {
+    font-size: 1.5rem;
+  }
+}
+
+/* ── Page not found ── */
+.lost {
+  --bg: #0b090a;
+  min-height: 100svh;
+  padding: var(--pad);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2rem;
+  text-align: center;
+}

@@ -170,16 +170,6 @@ function mount(host: HTMLElement, build: Build) {
   };
 }
 
-/** Returns a check that is true while any of its numbers is still changing. */
-export function motion() {
-  let before: number[] = [];
-  return (...now: number[]) => {
-    const moved = now.some((v, i) => !(Math.abs(v - before[i]) < 1e-4));
-    if (moved) before = now;
-    return moved;
-  };
-}
-
 /** Mounts a three.js scene in the returned ref and cleans it up on unmount. */
 export function useStage(build: Build) {
   const ref = useRef<HTMLDivElement>(null);
@@ -199,10 +189,7 @@ export function useStage(build: Build) {
       { rootMargin: "50% 0px" }
     );
     near.observe(host);
-    const wait = setTimeout(
-      start,
-      4000 + host.getBoundingClientRect().top / 8
-    );
+    const wait = setTimeout(start, 4000 + host.getBoundingClientRect().top / 8);
     return () => {
       near.disconnect();
       clearTimeout(wait);
@@ -251,51 +238,4 @@ export class Batch {
     mesh.castShadow = mesh.receiveShadow = true;
     return mesh;
   }
-}
-
-export interface View {
-  p: number;
-  eye: [number, number, number];
-  look: [number, number, number];
-  /** How far the subject sits from the middle of the frame, as a share of it. */
-  shift: [number, number];
-}
-
-const a = new THREE.Vector3();
-const b = new THREE.Vector3();
-
-/** Moves the camera between views as `p` goes 0..1, pulling back on narrow screens. */
-export function follow(
-  { camera, host, pointer, still }: Stage,
-  views: View[],
-  { p, dt }: Pick<Tick, "p" | "dt">,
-  phoneShift: [number, number]
-) {
-  let i = views.findIndex(v => v.p > p);
-  if (i < 0) i = views.length - 1;
-  const from = views[Math.max(i - 1, 0)];
-  const to = views[i];
-  const k = THREE.MathUtils.smootherstep(p, from.p, to.p);
-  const eye = a.fromArray(from.eye).lerp(b.fromArray(to.eye), k).clone();
-  const look = a.fromArray(from.look).lerp(b.fromArray(to.look), k).clone();
-  const narrow = camera.aspect < 1;
-  // shortcut: one pull-back factor for every view, tune per view if a phone crop looks off
-  if (camera.aspect < 1.5)
-    eye
-      .sub(look)
-      .multiplyScalar(narrow ? 1.75 : 1.25)
-      .add(look);
-  camera.position.lerp(
-    a
-      .copy(eye)
-      .add(b.set(still ? 0 : pointer.x * 0.8, still ? 0 : pointer.y * 0.4, 0)),
-    still || !camera.userData.placed ? 1 : 1 - Math.exp(-7 * dt)
-  );
-  camera.userData.placed = true;
-  camera.lookAt(look);
-  const [sx, sy] = narrow
-    ? phoneShift
-    : from.shift.map((s, n) => s + (to.shift[n] - s) * k);
-  const { clientWidth: w, clientHeight: h } = host;
-  camera.setViewOffset(w, h, -sx * w, sy * h, w, h);
 }

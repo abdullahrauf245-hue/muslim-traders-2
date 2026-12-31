@@ -1,7 +1,6 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import { priceData } from "@/data";
 import { CategoryPicker, PHONE, rates, TEL, type Category } from "./parts";
-import "./priceboard.css";
 
 /** Digits that roll to their new value, like a pump meter. */
 function Rolling({ value }: { value: string }) {
@@ -10,7 +9,10 @@ function Rolling({ value }: { value: string }) {
     <span className="pb-roll" aria-hidden="true">
       {chars.map((ch, i) => (
         // Keyed from the right so units stay units when the length changes
-        <span key={chars.length - i} className={/\d/.test(ch) ? "pb-digit" : ""}>
+        <span
+          key={chars.length - i}
+          className={/\d/.test(ch) ? "pb-digit" : ""}
+        >
           {/\d/.test(ch) ? (
             <span style={{ translate: `0 ${-10 * Number(ch)}%` }}>
               {"0123456789".split("").map(d => (
@@ -27,12 +29,7 @@ function Rolling({ value }: { value: string }) {
 }
 
 /** The price list: pick a brand and a price type, read the figure large. */
-export default function PriceBoard({
-  art,
-}: {
-  /** Drawn above the figure; gets the shown price in rupees, or null if there is none. */
-  art?: (rupees: number | null) => ReactNode;
-}) {
+export default function PriceBoard() {
   const [term, setTerm] = useState("");
   const [category, setCategory] = useState<Category>("All");
   const [picked, setPicked] = useState(priceData[0]);
@@ -51,14 +48,15 @@ export default function PriceBoard({
   return (
     <section id="prices" className="pb-prices">
       <div className="pb-board">
-        {art?.(/\d/.test(shown.value) ? Number(shown.value.replace(/,/g, "")) : null)}
         <h2>{picked.brand}</h2>
         <p className="pb-big">
           <span>Rs</span>
           <Rolling value={shown.value} />
           <span className="sr-only" role="status">
             {picked.brand}, {shown.label}:{" "}
-            {/\d/.test(shown.value) ? `${shown.value} rupees` : "no price listed"}
+            {/\d/.test(shown.value)
+              ? `${shown.value} rupees`
+              : "no price listed"}
           </span>
         </p>
         <div className="pb-figures" role="group" aria-label="Price type">
