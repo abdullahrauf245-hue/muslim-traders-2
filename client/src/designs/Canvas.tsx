@@ -4,7 +4,12 @@ import "./designs.css";
 const boards = [
   {
     src: "/",
-    name: "Legacy",
+    name: "Shop",
+    note: "The homepage. The shutter rolls up on the shelves, year by year.",
+  },
+  {
+    src: "/coin",
+    name: "Coin",
     note: "The MT coin rolls through the history and counts out each price.",
   },
   {

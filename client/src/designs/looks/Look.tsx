@@ -1,5 +1,4 @@
 import { lazy, Suspense, type ComponentType } from "react";
-import { Link } from "wouter";
 import { partners } from "../parts";
 import PriceBoard from "../PriceBoard";
 import Sections from "../Sections";
@@ -77,19 +76,6 @@ export default function Look({ name }: { name: Name }) {
         <PriceBoard />
         <Sections />
       </main>
-      {/* Preview only: delete once a design is chosen */}
-      <nav className="ds-switch lk-switch" aria-label="Compare designs">
-        {(["shop", "carved", "cartons"] as const).map((n, i) => (
-          <Link
-            key={n}
-            href={`/${n}`}
-            aria-current={n === name ? "page" : undefined}
-            onClick={() => scrollTo({ top: 0, behavior: "instant" })}
-          >
-            {i + 1}
-          </Link>
-        ))}
-      </nav>
     </div>
   );
 }

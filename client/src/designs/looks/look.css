@@ -46,17 +46,6 @@
   display: block;
   font-size: clamp(1.6rem, 3.4vw, 3.4rem);
 }
-.lk-switch {
-  position: absolute;
-  top: 0.75rem;
-  bottom: auto;
-  left: var(--pad);
-  translate: none;
-}
-.lk-switch a {
-  min-width: 44px;
-  text-align: center;
-}
 
 /* ── Carved ── */
 .lk-carved {
@@ -240,11 +229,6 @@
   }
   .lk .lg-phone {
     font-size: min(9.6vw, 5rem);
-  }
-}
-@media (max-width: 400px) {
-  .lk-switch {
-    top: 3.4rem;
   }
 }
 /* Phones on their side */

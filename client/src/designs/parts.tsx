@@ -56,7 +56,7 @@ export function rates(item: PriceItem) {
 }
 
 const designs = [
-  { href: "/", label: "Legacy" },
+  { href: "/coin", label: "Coin" },
   { href: "/truck", label: "Truck" },
   { href: "/route", label: "Route" },
   { href: "/stock", label: "Stock" },

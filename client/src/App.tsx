@@ -2,13 +2,13 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { lazy, Suspense } from "react";
-import { Route, Switch } from "wouter";
+import { Redirect, Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import Look from "./designs/looks/Look";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
-// Each page loads on its own, so three.js only downloads where it is used.
+// The homepage comes with the app, so its words show at once. The others load on their own.
 const LegacyDesign = lazy(() => import("./designs/LegacyDesign"));
-const Look = lazy(() => import("./designs/looks/Look"));
 const TruckDesign = lazy(() => import("./designs/TruckDesign"));
 const RouteDesign = lazy(() => import("./designs/RouteDesign"));
 const StockDesign = lazy(() => import("./designs/StockDesign"));
@@ -20,9 +20,12 @@ function Router() {
   return (
     <Suspense fallback={null}>
       <Switch>
-        <Route path={"/"} component={LegacyDesign} />
-        <Route path={"/shop"}>
+        <Route path={"/"}>
           <Look name="shop" />
+        </Route>
+        <Route path={"/coin"} component={LegacyDesign} />
+        <Route path={"/shop"}>
+          <Redirect to="/" replace />
         </Route>
         <Route path={"/carved"}>
           <Look name="carved" />
