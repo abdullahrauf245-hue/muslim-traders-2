@@ -694,16 +694,42 @@
 /* On the pavement under the shop, or on the wall beside it when there is room */
 .lk-cue {
   position: absolute;
-  bottom: max(1.25rem, 3svh);
-  padding: 0 var(--pad);
+  bottom: 0.5rem;
+  padding: 0.7rem var(--pad);
   font-family: var(--head);
   font-size: 1.25rem;
   line-height: 1.25;
   text-wrap: balance;
 }
+.lk-cue svg {
+  display: inline-block;
+  height: 1.3em;
+  margin-left: 0.5em;
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+@media (max-aspect-ratio: 4/5), (min-aspect-ratio: 8/5) {
+  .lk-cue svg {
+    display: block;
+    height: 1.7em;
+    margin: 0.7em auto 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lk-cue svg {
+    animation: lk-nod 1.8s ease-in-out infinite;
+  }
+}
+@keyframes lk-nod {
+  50% {
+    transform: translateY(0.35em);
+  }
+}
 @media (max-aspect-ratio: 4/5) {
   .lk-cue {
-    bottom: clamp(3.5rem, 13svh, 7rem);
+    bottom: clamp(0.5rem, 2.5svh, 1.25rem);
     font-size: clamp(1.35rem, 6vw, 2.25rem);
   }
 }
@@ -711,10 +737,13 @@
   .lk-cue {
     left: calc(50% + 59svh);
     right: 2.5vw;
-    bottom: 24svh;
+    bottom: 19svh;
     padding: 0;
     font-size: clamp(1.05rem, 3.1svh, 2.5rem);
     text-align: left;
+  }
+  .lk-cue svg {
+    margin-left: 0;
   }
 }
 @supports (animation-timeline: scroll()) {

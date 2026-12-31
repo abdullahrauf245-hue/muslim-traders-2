@@ -36,7 +36,12 @@ export default function ShopDesign() {
               <h1 className="lk-drawn">
                 <span>Muslim</span> <span>Traders</span>
               </h1>
-              <p className="lk-cue">Scroll down to see our story since 1988</p>
+              <a className="lk-cue" href="#history">
+                Scroll down to see our story since 1988
+                <svg viewBox="0 0 24 32" aria-hidden="true">
+                  <path d="M12 2v27M2 19l10 10 10-10" />
+                </svg>
+              </a>
             </div>
             <h2 className="sr-only" id="history">
               History
