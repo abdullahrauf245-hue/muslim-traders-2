@@ -5,8 +5,12 @@ import Sections from "./Sections";
 import "./shop.css";
 
 // The words load first; if the scene cannot load, the page still reads in full
+const load = () => import("./ShopScene");
 const ShopScene = lazy<ComponentType>(() =>
-  import("./ShopScene").catch(() => ({ default: () => null }))
+  load()
+    // A slow connection can drop the file once, so it gets a second chance
+    .catch(() => new Promise(r => setTimeout(r, 2000)).then(load))
+    .catch(() => ({ default: () => null }))
 );
 
 /** The homepage: the scene draws the name and the years the text spells out. */
