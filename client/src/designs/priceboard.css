@@ -15,7 +15,7 @@
 }
 .pb-prices .ds-button {
   background: var(--pb-on);
-  color: #fff;
+  color: var(--pb-on-ink, #fff);
 }
 .pb-board {
   position: sticky;
@@ -33,7 +33,7 @@
   align-items: baseline;
   gap: 0.12em;
   font-family: var(--head);
-  font-size: clamp(5rem, 12vw, 11.5rem);
+  font-size: min(clamp(5rem, 12vw, 11.5rem), 34svh);
   line-height: 1.05;
   white-space: nowrap;
 }
@@ -85,7 +85,7 @@
 .pb-list li button[aria-pressed="true"],
 .pb-prices .ds-seg button[aria-pressed="true"] {
   background: var(--pb-on);
-  color: #fff;
+  color: var(--pb-on-ink, #fff);
 }
 .pb-figures strong,
 .pb-list strong {
@@ -97,6 +97,8 @@
   font-size: 1.0625rem;
 }
 .pb-confirm a {
+  display: inline-block;
+  padding-block: 0.6rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -131,6 +133,9 @@
   }
   .ds .pb-big {
     font-size: 20vw;
+  }
+  .pb-list .ds-seg {
+    width: 100%;
   }
   .pb-figures button {
     flex-direction: column;

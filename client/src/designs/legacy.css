@@ -1,4 +1,8 @@
 /* Legacy: black, maroon and white around one coin. */
+/* Past 1920px everything grows with the screen instead of leaving it empty */
+:root:has(.lg) {
+  font-size: max(100%, 0.833vw);
+}
 .lg {
   --maroon: #7a1230;
   --black: #161314;
@@ -233,7 +237,9 @@
   font-size: clamp(1.5rem, 2.8vw, 2.6rem);
 }
 .lg-phone {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
   width: fit-content;
   margin: 0.5rem 0 1rem;
   font-family: var(--head);
@@ -341,6 +347,14 @@
   }
 }
 
+.lg-contact :is(dt, dd) {
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .lg-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 760px) {
   .lg {
     font-size: 1.0625rem;
@@ -364,13 +378,62 @@
   .lg-beat > div {
     top: 9svh;
   }
-  .lg-ops dl div,
-  .lg-contact {
+  .lg-ops dl div {
     grid-template-columns: minmax(0, 1fr);
   }
   .lg-contact address,
   .lg-contact dl {
     font-size: 1.0625rem;
+  }
+}
+@media (max-width: 359px) {
+  .lg-contact dl {
+    font-size: 0.95rem;
+  }
+}
+/* No room for the slogan beside the coin */
+@media (max-width: 760px) and (max-height: 620px) {
+  .lg-offer .lg-slogan {
+    display: none;
+  }
+}
+/* Phones on their side */
+@media (max-height: 520px) {
+  .lg h1 {
+    font-size: min(12vw, 27svh);
+  }
+  .lg-hero {
+    padding: 3.25rem var(--pad) 0.75rem;
+  }
+  .lg-offer {
+    width: auto;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 0 2rem;
+    align-items: center;
+  }
+  .lg-offer p,
+  .lg-offer .lg-slogan {
+    margin-bottom: 0;
+    font-size: 1rem;
+  }
+  .lg-offer .lg-slogan {
+    font-size: 1.25rem;
+  }
+  .lg-offer .ds-button {
+    grid-area: 1 / 2 / 3;
+    width: auto;
+    min-height: 48px;
+  }
+  .lg-ops,
+  .lg-owner,
+  .lg-brands,
+  .lg-contact {
+    padding-block: 3.5rem;
+  }
+  .lg-pile > div {
+    height: 7rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
