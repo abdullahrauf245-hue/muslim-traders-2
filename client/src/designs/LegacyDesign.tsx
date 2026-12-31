@@ -1,21 +1,12 @@
-import { timelineData } from "@/data";
 import { CoinPile, RollScene, SpinScene } from "./CoinScenes";
-import { openNow } from "./hours";
-import { hours, operations, PHONE, TEL } from "./parts";
+import { partners } from "./parts";
 import PriceBoard from "./PriceBoard";
+import Sections from "./Sections";
 import "./designs.css";
 import "./legacy.css";
 
-const { retail, wholesale, stock, trade } = operations;
-const partners = timelineData.map(e => ({
-  ...e,
-  name: e.business.replace(" (PTC)", ""),
-}));
-const ptc = partners[partners.length - 1];
-
 /* Legacy: the MT coin rolls through the company's history, then counts out its prices. */
 export default function LegacyDesign() {
-  const open = openNow(new Date());
   return (
     <div className="ds lg">
       <header className="lg-nav">
@@ -67,57 +58,7 @@ export default function LegacyDesign() {
           </div>
         </section>
         <PriceBoard art={rupees => <CoinPile rupees={rupees} />} />
-        <section className="lg-ops">
-          <h2>What we do for your shop</h2>
-          <dl>
-            {[retail, wholesale, stock, trade].map(o => (
-              <div key={o.title}>
-                <dt>{o.title}</dt>
-                <dd>{o.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-        <section className="lg-owner">
-          <blockquote>
-            <p>
-              “Our foundation was built in 1988 on a simple promise: unwavering
-              reliability.”
-            </p>
-            <footer>
-              <strong>Abdul Rauf Athar</strong>
-              Founder and Managing Director
-            </footer>
-          </blockquote>
-        </section>
-        <section className="lg-brands">
-          <h2>PTC brands we supply</h2>
-          <ul>
-            {ptc.brands.map(b => (
-              <li key={b}>{b}</li>
-            ))}
-          </ul>
-        </section>
-        <section id="contact" className="lg-contact">
-          <div className="lg-call">
-            <h2>{open ? "We’re open now" : "We’re closed right now"}</h2>
-            <a className="lg-phone" href={TEL}>
-              {PHONE}
-            </a>
-            <address>Mohallah Eid Gah, Chakwal, Pakistan</address>
-          </div>
-          <div className="lg-counter">
-            <SpinScene />
-          </div>
-          <dl>
-            {hours.map(h => (
-              <div key={h.day}>
-                <dt>{h.day}</dt>
-                <dd>{h.time}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <Sections counter={<SpinScene />} />
       </main>
     </div>
   );

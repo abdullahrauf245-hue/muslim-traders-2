@@ -7,6 +7,11 @@ import "./designs.css";
 export const PHONE = "+92 543 669062";
 export const TEL = "tel:+92543669062";
 
+export const partners = timelineData.map(e => ({
+  ...e,
+  name: e.business.replace(" (PTC)", ""),
+}));
+
 export const operations = {
   stock: {
     title: "Inventory and security",
