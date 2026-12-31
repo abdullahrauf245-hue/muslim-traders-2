@@ -6,16 +6,17 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Vercel](https://img.shields.io/badge/Vercel-Ready-black?logo=vercel)](https://vercel.com/)
 
-**Official PTC Distributor Website** – A premium, modern digital experience for Muslim Traders (est. 1988), Chakwal, Pakistan. Featuring a glowing glassmorphism aesthetic, a dynamic price board for FMCG & Velo distribution, an interactive business timeline, and leadership profiles. Built as a blazing-fast Single Page Application (SPA) with React 19, Tailwind CSS 4, and Vite.
+The website of Muslim Traders, official PTC distributor in Chakwal, Pakistan, in business since 1988. Live at https://muslim-traders.vercel.app
 
-## 🎯 Features
+The homepage is a 3D shop at night, drawn with three.js. Scrolling rolls up the shutter and walks past the shelves, one stretch for each partner since 1988. Below it are the price list, services, brands, phone number and opening hours.
 
-- **Dynamic Price Board**: Search and filter Cigarettes & Velo SKUs with live stats. Automatically reformats into elegant responsive cards on mobile.
-- **Historic Timeline**: An interactive "Through the Decades" timeline chronicling partnerships with Haleeb Foods, P&G, Super Crisp, and PTC since 1988.
-- **Premium Glassmorphism UI**: High-end minimalist design with 3D elements, glowing orange accents, frosted glass containers, and abstract floating background animations.
-- **Single Page Architecture (SPA)**: Fluid navigation between Hero, Journey, Operations, Leadership, Portfolio, and Contact sections without page reloads.
-- **Responsive Design**: Flawless mobile-first implementation ensuring complex data tables degrade gracefully on smaller screens.
-- **Performance**: Optimized Vite builds with zero-layout-shift micro-animations.
+- `client/src/data.ts`: prices and partner history
+- `client/src/designs/parts.tsx`: phone number, opening hours and services
+- `client/src/designs/ShopDesign.tsx`: the page
+- `client/src/designs/ShopScene.tsx`: the 3D shop
+- `client/src/designs/shop.css`: colours, type and layout
+
+Every push to `main` goes live through Vercel.
 
 ## 🚀 Quick Start
 
@@ -45,19 +46,11 @@ pnpm start
 | **Framework**         | React 19 + TypeScript 5.6                                               |
 | **Build Tool**        | Vite 7 + Tailwind CSS 4 (@tailwindcss/vite)                             |
 | **UI Library**        | Shadcn/UI (buttons, dialogs, dropdowns) + Lucide icons                  |
-| **Styling**           | Tailwind + custom CSS utilities (`.glass`, `.pill-3d`) + clsx + tailwind-merge |
+| **Styling**           | Tailwind + `shop.css`                                                   |
 | **Routing/State**     | Wouter + React Hooks                                                    |
-| **Animations**        | Pure CSS Keyframes (floatSlow, pulse-dot, fadeInUp)                     |
+| **3D and motion**     | three.js + CSS scroll animations                                        |
 | **Server**            | Express.js (static SPA hosting)                                         |
 
-## 🎨 Design Philosophy
-
-**Premium Glassmorphism with Warm Brand Heritage**
-
-- **Colors**: Rich dark brown primary (`#3c2415`), warm beige backgrounds (`#f5ebe0`), and high-contrast glowing orange accents (`#e68a00`, `#ff9d2e`).
-- **Typography**: Unified clean geometric look using **Plus Jakarta Sans** across all headings and body copy.
-- **Layout**: Floating frosted glass cards (`.glass`, `.glass-strong`), absolute centered grids, and robust mobile-first responsive scaling.
-- **Interactions**: Smooth entrance fades, floating 3D pills (`.pill-3d`), and deep hover-lift drop shadows.
 
 ## 💼 Business Context
 
@@ -83,7 +76,7 @@ vercel --prod
 ## 🤝 Contributing
 
 1. Fork & PR.
-2. Ensure you are utilizing the established `.glass` and `.pill-3d` CSS utilities when creating new components to maintain the design system.
+2. Reuse the colours and classes in `shop.css`.
 3. `pnpm format` (Prettier).
 4. `pnpm check` (TypeScript).
 
