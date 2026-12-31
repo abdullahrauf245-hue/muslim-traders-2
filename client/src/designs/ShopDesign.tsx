@@ -32,6 +32,7 @@ export default function ShopDesign() {
               <h1 className="lk-drawn">
                 <span>Muslim</span> <span>Traders</span>
               </h1>
+              <p className="lk-cue">Scroll down to see our story since 1988</p>
             </div>
             <h2 className="sr-only" id="history">
               History
