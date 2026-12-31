@@ -70,7 +70,7 @@ pnpm build:vercel  # Or full build
 vercel --prod
 ```
 
-- `vercel.json` configured for SPA routing.
+- `pnpm build:vercel` also writes the page text into `index.html` and makes `404.html`.
 - Prod server bundles to `dist/index.js`.
 
 ## 🤝 Contributing
