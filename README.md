@@ -18,6 +18,12 @@ The homepage is a 3D shop at night, drawn with three.js. Scrolling rolls up the 
 
 Every push to `main` goes live through Vercel.
 
+## 🎬 Launch video
+
+[![The shop at night: the shutter rolls up and the MT coin rolls past the shelves](docs/launch.webp)](docs/launch.mp4)
+
+Click the picture to [watch the video with sound](docs/launch.mp4) (20 seconds).
+
 ## 🚀 Quick Start
 
 ```bash
