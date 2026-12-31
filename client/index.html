@@ -28,7 +28,70 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://muslim-traders.vercel.app/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b090a" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- The business details Google reads. Keep the hours in step with parts.tsx -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://muslim-traders.vercel.app/#website",
+            "url": "https://muslim-traders.vercel.app/",
+            "name": "Muslim Traders",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://muslim-traders.vercel.app/#business"
+            }
+          },
+          {
+            "@type": ["WholesaleStore", "LocalBusiness"],
+            "@id": "https://muslim-traders.vercel.app/#business",
+            "name": "Muslim Traders",
+            "description": "Official PTC distributor in Chakwal, in business since 1988.",
+            "url": "https://muslim-traders.vercel.app/",
+            "logo": "https://muslim-traders.vercel.app/apple-touch-icon.png",
+            "image": "https://muslim-traders.vercel.app/share-open.jpg",
+            "telephone": "+92543669062",
+            "foundingDate": "1988",
+            "founder": { "@type": "Person", "name": "Abdul Rauf Athar" },
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Mohallah Eid Gah",
+              "addressLocality": "Chakwal",
+              "addressRegion": "Punjab",
+              "addressCountry": "PK"
+            },
+            "areaServed": { "@type": "City", "name": "Chakwal" },
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Saturday"
+                ],
+                "opens": "07:30",
+                "closes": "19:30"
+              },
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Friday",
+                "opens": "07:00",
+                "closes": "17:00"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,8 +102,9 @@
   </head>
 
   <body>
-    <!-- Shown until the app loads, so a slow connection never sees a blank page -->
     <div id="root">
+      <!--app-->
+      <!-- scripts/prerender.mjs puts the real page here at build time -->
       <div
         style="
           min-height: 100vh;
@@ -56,6 +120,7 @@
       >
         Muslim Traders
       </div>
+      <!--/app-->
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
