@@ -4,6 +4,16 @@ import "./designs.css";
 const boards = [
   {
     src: "/",
+    name: "Legacy",
+    note: "The MT coin rolls through the history and counts out each price.",
+  },
+  {
+    src: "/truck",
+    name: "Truck",
+    note: "A painted truck is loaded, drives and unloads as you scroll.",
+  },
+  {
+    src: "/route",
     name: "Route",
     note: "A model town. Scroll follows the stock from warehouse to shop.",
   },

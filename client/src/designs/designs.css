@@ -145,7 +145,7 @@
 .ds-beat:last-child {
   min-height: 100svh;
 }
-.ds-beat a,
+.ds-beats a,
 .ds-note {
   pointer-events: auto;
 }

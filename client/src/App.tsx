@@ -7,6 +7,8 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
 // Each page loads on its own, so three.js only downloads where it is used.
+const LegacyDesign = lazy(() => import("./designs/LegacyDesign"));
+const TruckDesign = lazy(() => import("./designs/TruckDesign"));
 const RouteDesign = lazy(() => import("./designs/RouteDesign"));
 const StockDesign = lazy(() => import("./designs/StockDesign"));
 const RatesDesign = lazy(() => import("./designs/RatesDesign"));
@@ -17,7 +19,9 @@ function Router() {
   return (
     <Suspense fallback={null}>
       <Switch>
-        <Route path={"/"} component={RouteDesign} />
+        <Route path={"/"} component={LegacyDesign} />
+        <Route path={"/truck"} component={TruckDesign} />
+        <Route path={"/route"} component={RouteDesign} />
         <Route path={"/stock"} component={StockDesign} />
         <Route path={"/rates"} component={RatesDesign} />
         <Route path={"/original"} component={Home} />
