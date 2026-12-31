@@ -139,6 +139,8 @@ function grit(light: number, spread: number, repeat: number) {
   for (let i = 0; i < 5200; i++) {
     const v = light + (Math.random() - 0.5) * spread;
     const r = i < 200 ? 20 + Math.random() * 60 : Math.random() * 2.2;
+    const x = Math.random() * 512;
+    const y = Math.random() * 512;
     pen.globalAlpha = i < 200 ? 0.06 : 0.5;
     pen.fillStyle = `rgb(${v},${v * 0.985},${v * 0.98})`;
     for (const [dx, dy] of [
@@ -149,7 +151,7 @@ function grit(light: number, spread: number, repeat: number) {
       [0, -512],
     ]) {
       pen.beginPath();
-      pen.arc(((i * 197.3) % 512) + dx, ((i * 311.7) % 512) + dy, r, 0, 7);
+      pen.arc(x + dx, y + dy, r, 0, 7);
       pen.fill();
     }
   }
