@@ -1,5 +1,5 @@
 import { openNow } from "./hours";
-import { hours, operations, partners, PHONE, TEL } from "./parts";
+import { hours, MAP, operations, partners, PHONE, TEL } from "./parts";
 
 const { retail, wholesale, stock, trade } = operations;
 const ptc = partners[partners.length - 1];
@@ -57,7 +57,10 @@ export default function Sections() {
           <a className="lg-phone" href={TEL}>
             {PHONE}
           </a>
-          <address>Mohallah Eid Gah, Chakwal, Pakistan</address>
+          <address>
+            Mohallah Eid Gah, Chakwal, Pakistan
+            <a href={MAP}>Get directions on Google Maps</a>
+          </address>
         </div>
         <dl>
           {hours.map(h => (

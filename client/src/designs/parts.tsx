@@ -2,6 +2,8 @@ import { timelineData, type PriceItem } from "@/data";
 
 export const PHONE = "+92 543 669062";
 export const TEL = "tel:+92543669062";
+/** The shop's Google Business Profile. */
+export const MAP = "https://www.google.com/maps?cid=3984977040864506281";
 
 export const partners = timelineData.map(e => ({
   ...e,
