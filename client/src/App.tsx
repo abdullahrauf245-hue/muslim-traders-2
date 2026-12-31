@@ -8,6 +8,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 
 // Each page loads on its own, so three.js only downloads where it is used.
 const LegacyDesign = lazy(() => import("./designs/LegacyDesign"));
+const Look = lazy(() => import("./designs/looks/Look"));
 const TruckDesign = lazy(() => import("./designs/TruckDesign"));
 const RouteDesign = lazy(() => import("./designs/RouteDesign"));
 const StockDesign = lazy(() => import("./designs/StockDesign"));
@@ -20,6 +21,15 @@ function Router() {
     <Suspense fallback={null}>
       <Switch>
         <Route path={"/"} component={LegacyDesign} />
+        <Route path={"/shop"}>
+          <Look name="shop" />
+        </Route>
+        <Route path={"/carved"}>
+          <Look name="carved" />
+        </Route>
+        <Route path={"/cartons"}>
+          <Look name="cartons" />
+        </Route>
         <Route path={"/truck"} component={TruckDesign} />
         <Route path={"/route"} component={RouteDesign} />
         <Route path={"/stock"} component={StockDesign} />
