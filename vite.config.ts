@@ -152,7 +152,8 @@ function vitePluginManusDebugCollector(): Plugin {
 const plugins = [
   react(),
   tailwindcss(),
-  vitePluginManusRuntime(),
+  // Editor tooling: 360 KB that visitors should not download
+  { ...vitePluginManusRuntime(), apply: "serve" as const },
   vitePluginManusDebugCollector(),
 ];
 
