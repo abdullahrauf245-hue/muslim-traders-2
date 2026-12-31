@@ -376,7 +376,7 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
   const ray = new THREE.Vector3();
   let set = 0;
   let outside = 34; // field of view from the street
-  let low = 0.3; // share of the screen the notes need
+  let lows: number[] = []; // share of the screen each note needs
   let gate = 0;
   let nudge = 0;
   // Everything that travels shares one easing, so the coin never leaves the view
@@ -395,17 +395,12 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
     if (set !== aspect) {
       set = aspect;
       outside = aspect < 0.8 ? 46 : aspect < 1.4 ? 40 : 34;
-      low =
-        (Math.max(
-          ...Array.from(
-            host
-              .closest("[data-track]")!
-              .querySelectorAll<HTMLElement>(".lg-beat > div"),
-            n => n.offsetHeight
-          )
-        ) +
-          20) /
-        host.clientHeight;
+      lows = Array.from(
+        host
+          .closest("[data-track]")!
+          .querySelectorAll<HTMLElement>(".lg-beat > div"),
+        n => (n.offsetHeight + 34) / host.clientHeight
+      );
       const k = Math.min(7.1 / words[1].w, 1.35);
       words.forEach(({ mesh }, i) => {
         mesh.scale.setScalar(k);
@@ -421,6 +416,13 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
     move.roll += (step(s, 4, 44) - move.roll) * ease;
     move.next += (Math.max(stop(p, 6, 78) - 1, 0) - move.next) * ease;
     const { walk, bay } = move;
+    // The counter is only as tall as the note on it
+    const n = Math.floor(bay / BAY);
+    const low = THREE.MathUtils.lerp(
+      lows[n],
+      lows[n + 1] ?? lows[n],
+      bay / BAY - n
+    );
 
     // It rattles up a little when the cursor is on it
     const near = pointer.inside && !still && s < 4 && pointer.y < 0.25 ? 1 : 0;
