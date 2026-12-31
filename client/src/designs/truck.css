@@ -1,0 +1,341 @@
+/* Truck: sign-painter lettering on flat enamel colours, one colour per stretch of road. */
+.tk {
+  --cream: #fff6df;
+  --navy: #14104a;
+  --yellow: #ffb90f;
+  --bg: #1246c8;
+  --ink: var(--cream);
+  --soft: var(--cream);
+  --accent: var(--yellow);
+  --on-accent: var(--navy);
+  --accent-deep: #ffcd4d;
+  --focus: var(--yellow);
+  --round: 10px;
+  --pb-bg: var(--yellow);
+  --pb-ink: var(--navy);
+  --pb-title: #b0123f;
+  --pb-field: #ffd05c;
+  --pb-field-hover: #ffdd8a;
+  --pb-on: var(--navy);
+  --pb-round: 10px;
+  --head: "Lalezar", sans-serif;
+  --head-weight: 400;
+  --body: "Anek Latin", sans-serif;
+  font-size: 1.1875rem;
+  overflow-x: clip;
+}
+.tk ::selection {
+  background: var(--yellow);
+  color: var(--navy);
+}
+.tk h2 {
+  font-size: clamp(3.25rem, 7.5vw, 7rem);
+  line-height: 0.92;
+}
+
+.tk-nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--pad);
+}
+.tk-nav > a {
+  font-family: var(--head);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--yellow);
+  padding: 0.6rem 0;
+}
+.tk-nav nav {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+}
+.tk-nav nav a {
+  font-weight: 600;
+  padding: 0.6rem 0;
+}
+.tk-nav nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* The canvas sits between the headline and everything else */
+.tk-track {
+  background: var(--sky, #1246c8);
+}
+.tk-track .ds-stage {
+  z-index: 1;
+}
+.tk-hero {
+  height: 100svh;
+  padding: clamp(5rem, 11svh, 7rem) var(--pad) 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.tk h1 {
+  font-size: min(12.1vw, 46svh);
+  line-height: 0.86;
+  white-space: nowrap;
+}
+.tk h1 span {
+  display: inline-block;
+  animation: tk-drop 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.tk h1 span + span {
+  animation-delay: 0.12s;
+}
+@keyframes tk-drop {
+  from {
+    transform: translateY(-120%) rotate(-4deg);
+  }
+}
+.tk-offer {
+  position: relative;
+  z-index: 2;
+  width: 19rem;
+}
+.tk-offer p {
+  margin-bottom: 1.4rem;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.tk .ds-button {
+  min-height: 60px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.tk-beat {
+  position: relative;
+  z-index: 2;
+  height: 160svh;
+  padding: 0 var(--pad);
+}
+.tk-beat:last-child {
+  height: 140svh;
+}
+.tk-beat > div {
+  position: sticky;
+  top: 34svh;
+  width: min(30rem, 38vw);
+}
+.tk-beat p {
+  margin-top: 1.1rem;
+  max-width: 23rem;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+/* Painted board between sections; it slides sideways as you scroll */
+.tk-strip {
+  height: clamp(56px, 7.6vw, 110px);
+  background: var(--board) repeat-x 0 0 / auto 100%;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tk-strip {
+      animation: tk-slide linear both;
+      animation-timeline: view();
+    }
+    .tk-lane span {
+      animation: tk-drive linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 38%;
+    }
+  }
+}
+@keyframes tk-slide {
+  to {
+    background-position-x: -480px;
+  }
+}
+@keyframes tk-drive {
+  from {
+    clip-path: inset(0 100% 0 0 round 10px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 10px);
+  }
+}
+
+/* History: each lane is drawn to scale, 1988 to today */
+.tk-history {
+  background: #0a6b43;
+  padding: clamp(4.5rem, 9vw, 8.5rem) var(--pad);
+}
+.tk-history ol {
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  display: grid;
+  gap: clamp(2rem, 3.4vw, 3rem);
+}
+.tk-history li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.6rem 1.5rem;
+}
+.tk-history h3 {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1;
+  color: var(--yellow);
+}
+.tk-history li p {
+  max-width: none;
+}
+.tk-lane {
+  grid-column: 1 / -1;
+  height: 3.5rem;
+  border-radius: 10px;
+  background: #075434;
+  position: relative;
+}
+.tk-lane span {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 1.1rem;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+.tk-lane span {
+  font-variant-numeric: tabular-nums;
+}
+.tk-history li:last-child .tk-lane span {
+  background: var(--yellow);
+}
+
+.tk-owner {
+  background: #a3125c;
+  padding: clamp(5rem, 11vw, 10rem) var(--pad);
+}
+.tk-owner blockquote p {
+  font-family: var(--head);
+  font-size: clamp(2.5rem, 6.4vw, 6rem);
+  line-height: 0.98;
+  max-width: 15em;
+}
+.tk-owner footer {
+  margin-top: 1.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.tk-contact {
+  background: #1246c8;
+  padding: clamp(4.5rem, 9vw, 8rem) var(--pad) 0;
+}
+.tk-contact h2 {
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+}
+.tk-phone {
+  display: block;
+  width: fit-content;
+  margin-top: 0.5rem;
+  font-family: var(--head);
+  font-size: min(13.2vw, 14rem);
+  line-height: 0.95;
+  white-space: nowrap;
+  color: var(--yellow);
+}
+.tk-phone:hover {
+  color: var(--cream);
+}
+.tk-visit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem 4rem;
+  margin-top: 2.5rem;
+  font-size: 1.25rem;
+}
+.tk-visit address {
+  font-style: normal;
+  font-weight: 600;
+}
+.tk-visit dl {
+  width: min(30rem, 100%);
+}
+.tk-visit dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0;
+}
+.tk-visit dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.tk-leaving {
+  position: relative;
+  height: min(46rem, 88svh);
+  margin: 0 calc(var(--pad) * -1);
+}
+.tk-leaving .ds-button {
+  position: absolute;
+  left: var(--pad);
+  bottom: 3rem;
+}
+
+@media (max-width: 760px) {
+  .tk {
+    font-size: 1.0625rem;
+  }
+  .tk-nav > a {
+    font-size: 1.4rem;
+  }
+  .tk h1 {
+    font-size: 25.5vw;
+    line-height: 0.82;
+  }
+  .tk h1 span {
+    display: block;
+  }
+  .tk-hero {
+    justify-content: flex-start;
+    padding-bottom: 1.5rem;
+  }
+  .tk-offer {
+    width: auto;
+    margin-top: auto;
+  }
+  .tk-offer p {
+    font-size: 1.1875rem;
+    margin-bottom: 0.9rem;
+  }
+  .tk-offer .ds-button {
+    width: 100%;
+  }
+  .tk-beat > div {
+    top: 9svh;
+    width: auto;
+  }
+  .tk-beat p {
+    margin-top: 0.6rem;
+    font-size: 1.1875rem;
+  }
+  .tk-history li {
+    grid-template-columns: 1fr;
+  }
+  .tk-lane span {
+    font-size: 1rem;
+    padding: 0 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk h1 span {
+    animation: none;
+  }
+}
