@@ -109,6 +109,37 @@ function buildRoll(stage: Stage) {
   let drop = still ? 0 : 5;
   let fall = 0;
 
+  // The coin on springs: it faces the cursor, and a quick swipe spins it round
+  const at = new THREE.Vector3(); // the coin on screen, -1..1 like the pointer
+  let yaw = 0;
+  let yawSpeed = 0;
+  let pitch = 0;
+  let pitchSpeed = 0;
+  let nudge = 0;
+  let lastX: number | null = null;
+  const near = () =>
+    Math.hypot((pointer.x - at.x) * camera.aspect, pointer.y - at.y) < 0.75;
+  host.addEventListener("pointerdown", () => {
+    if (!still && near()) yawSpeed += pointer.x < at.x ? 24 : -24;
+  });
+  const reach = (dt: number) => {
+    const on = pointer.inside;
+    const dx = on ? clamp(pointer.x - at.x, -1.2, 1.2) : 0;
+    const dy = on ? clamp(pointer.y - at.y, -1.2, 1.2) : 0;
+    if (on && lastX !== null && near()) yawSpeed += (pointer.x - lastX) * 45;
+    lastX = on ? pointer.x : null;
+    yawSpeed = clamp(yawSpeed, -28, 28);
+    // Settles facing front, however many times it went round
+    const face = dx * 0.75;
+    const front = face + Math.round((yaw - face) / (Math.PI * 2)) * Math.PI * 2;
+    yawSpeed += ((front - yaw) * 40 - yawSpeed * 4.5) * dt;
+    yaw += yawSpeed * dt;
+    pitchSpeed += ((-dy * 0.45 - pitch) * 40 - pitchSpeed * 5.5) * dt;
+    pitch += pitchSpeed * dt;
+    // Rolls towards the cursor, but stops short of the headline on its left
+    nudge = damp(nudge, clamp(dx * 0.6, -0.12, 0.35), 4, dt);
+  };
+
   return ({ t, dt, p }: { t: number; dt: number; p: number }) => {
     const x = whereIs(p);
     const y = height(x);
@@ -128,13 +159,14 @@ function buildRoll(stage: Stage) {
     turn = damp(turn, 0, 1.7, dt);
     const idle = still ? 0 : 1 - smoothstep(p, 0.01, 0.07);
     // Rests on two scallops between the peaks, so it dips a little as it rolls
-    const spin = travelled(x) / R;
+    if (!still) reach(dt);
+    const spin = (travelled(x) + nudge) / R;
     const lobe = (Math.PI * 2) / LOBES;
     const sit = R * Math.cos(spin - Math.round(spin / lobe) * lobe);
-    tilt.position.set((-slope / n) * sit, y * 0.45 + sit / n + drop, 0.55);
+    tilt.position.set((-slope / n) * sit + nudge, y * 0.45 + sit / n + drop, 0.55);
     tilt.rotation.y =
-      turn + idle * (Math.sin(t * 0.7) * 0.42 + pointer.x * 0.5);
-    tilt.rotation.x = -idle * pointer.y * 0.2;
+      turn + yaw + (pointer.inside ? 0.12 : 0.42) * idle * Math.sin(t * 0.7);
+    tilt.rotation.x = pitch;
     coin.rotation.z = -spin;
 
     years.forEach((mesh, i) => {
@@ -153,6 +185,8 @@ function buildRoll(stage: Stage) {
       { p, dt },
       [0, lerp(-0.02, -0.1, smoothstep(p, 0.04, 0.16))]
     );
+    camera.updateMatrixWorld();
+    at.copy(tilt.position).project(camera);
   };
 }
 
@@ -251,7 +285,7 @@ export function CoinPile({ rupees }: { rupees: number | null }) {
   );
 }
 
-/* ── A coin spun on the counter that settles flat; click to spin it again ── */
+/* ── A coin spun on the counter that settles flat; point at it or click to spin it again ── */
 
 export function SpinScene() {
   const ref = useStage(({ scene, camera, host, still }) => {
@@ -274,6 +308,9 @@ export function SpinScene() {
     let round = 0;
     host.addEventListener("click", () => {
       if (!still) clock = 0;
+    });
+    host.addEventListener("pointerenter", () => {
+      if (!still && clock > 5) clock = 0;
     });
     const side = new THREE.Vector3();
     return ({ dt }) => {
