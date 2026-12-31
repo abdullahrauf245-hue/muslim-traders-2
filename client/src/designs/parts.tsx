@@ -26,7 +26,7 @@ export const operations = {
   },
 };
 
-const hours = [
+export const hours = [
   { day: "Monday to Thursday", time: "7:30 AM – 7:30 PM" },
   { day: "Friday", time: "7:00 AM – 5:00 PM" },
   { day: "Saturday", time: "7:30 AM – 7:30 PM" },
@@ -51,7 +51,9 @@ export function rates(item: PriceItem) {
 }
 
 const designs = [
-  { href: "/", label: "Route" },
+  { href: "/", label: "Legacy" },
+  { href: "/truck", label: "Truck" },
+  { href: "/route", label: "Route" },
   { href: "/stock", label: "Stock" },
   { href: "/rates", label: "Rates" },
   { href: "/original", label: "Original" },

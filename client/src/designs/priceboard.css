@@ -1,0 +1,144 @@
+/* Price board, coloured by the page through the --pb-* values. */
+.pb-prices {
+  --ink: var(--pb-ink);
+  --soft: var(--pb-ink);
+  --bg: var(--pb-bg);
+  --field: var(--pb-field);
+  --line: transparent;
+  --round: var(--pb-round);
+  background: var(--pb-bg);
+  color: var(--pb-ink);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(4rem, 8vw, 7.5rem) var(--pad);
+}
+.pb-prices .ds-button {
+  background: var(--pb-on);
+  color: #fff;
+}
+.pb-board {
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+}
+.pb-board h2 {
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 1.05;
+  color: var(--pb-title);
+}
+.ds .pb-big {
+  max-width: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.12em;
+  font-family: var(--head);
+  font-size: clamp(5rem, 12vw, 11.5rem);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.pb-big > span:first-child {
+  font-size: 0.36em;
+}
+.pb-roll {
+  display: inline-flex;
+}
+.pb-digit {
+  height: 1.05em;
+  margin-inline: -0.03em;
+  overflow: hidden;
+}
+.pb-digit > span {
+  display: block;
+  transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pb-digit > span > span {
+  display: block;
+  height: 1.05em;
+}
+.pb-figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  max-width: 36rem;
+}
+.pb-figures button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0.75rem 1.1rem;
+  text-align: left;
+  border-radius: var(--pb-round);
+  background: var(--pb-field);
+  font-size: 1rem;
+  line-height: 1.3;
+  transition: background 0.18s;
+}
+.pb-figures button:hover,
+.pb-list li button:hover {
+  background: var(--pb-field-hover);
+}
+.pb-figures button[aria-pressed="true"],
+.pb-list li button[aria-pressed="true"],
+.pb-prices .ds-seg button[aria-pressed="true"] {
+  background: var(--pb-on);
+  color: #fff;
+}
+.pb-figures strong,
+.pb-list strong {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pb-confirm {
+  margin-top: 1.25rem;
+  font-size: 1.0625rem;
+}
+.pb-confirm a {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pb-confirm a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.pb-list .ds-tools {
+  margin: 0 0 1rem;
+}
+.pb-list li button {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.4rem 1.1rem;
+  text-align: left;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  border-radius: var(--pb-round);
+  transition: background 0.18s;
+}
+@media (max-width: 760px) {
+  .pb-prices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .pb-board {
+    position: static;
+  }
+  .ds .pb-big {
+    font-size: 20vw;
+  }
+  .pb-figures button {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-digit > span {
+    transition: none;
+  }
+}
