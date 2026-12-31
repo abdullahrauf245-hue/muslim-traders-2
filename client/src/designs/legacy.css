@@ -42,14 +42,8 @@
   z-index: 40;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 1.25rem var(--pad);
-}
-.lg-nav > a {
-  font-family: var(--head);
-  font-size: 1.5rem;
-  line-height: 1;
-  padding: 0.7rem 0;
 }
 .lg-nav nav {
   display: flex;
@@ -78,7 +72,7 @@
   justify-content: space-between;
 }
 .lg h1 {
-  font-size: min(13.2vw, 31svh);
+  font-size: min(13.2vw, 27svh);
   line-height: 0.98;
   letter-spacing: -0.015em;
 }
@@ -111,6 +105,13 @@
   font-size: 1.25rem;
   line-height: 1.45;
   font-weight: 500;
+}
+.lg-offer .lg-slogan {
+  margin-bottom: 0.5rem;
+  font-family: var(--head);
+  font-size: clamp(1.6rem, 2.7vw, 2.6rem);
+  line-height: 1.1;
+  white-space: nowrap;
 }
 .lg .ds-button {
   min-height: 58px;
@@ -343,10 +344,6 @@
 @media (max-width: 760px) {
   .lg {
     font-size: 1.0625rem;
-  }
-  .lg-nav > a {
-    font-size: 0.92rem;
-    white-space: nowrap;
   }
   .lg h1 {
     font-size: 18.4vw;

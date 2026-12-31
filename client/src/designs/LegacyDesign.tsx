@@ -19,14 +19,13 @@ export default function LegacyDesign() {
   return (
     <div className="ds lg">
       <header className="lg-nav">
-        <a href="#top">Muslim Traders</a>
         <nav aria-label="Main">
           <a href="#prices">Prices</a>
           <a href="#history">History</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
-      <main id="top">
+      <main>
         <section className="ds-track lg-track" data-track>
           <div className="ds-stage">
             <RollScene />
@@ -35,13 +34,14 @@ export default function LegacyDesign() {
             <div className="lg-hero">
               <h1>
                 <span>
-                  <span>A legacy</span>
+                  <span>Muslim</span>
                 </span>{" "}
                 <span>
-                  <span>of trust</span>
+                  <span>Traders</span>
                 </span>
               </h1>
               <div className="lg-offer">
+                <p className="lg-slogan">A legacy of trust</p>
                 <p>
                   Official PTC distributor in Chakwal. In business since 1988.
                 </p>
