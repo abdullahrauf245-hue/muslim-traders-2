@@ -47,6 +47,7 @@ export default function PriceBoard() {
   const shown = figures[figure];
   return (
     <section id="prices" className="pb-prices">
+      <h2 className="sr-only">Cigarette and Velo price list</h2>
       <div className="pb-board">
         <h2>{picked.brand}</h2>
         <p className="pb-big">

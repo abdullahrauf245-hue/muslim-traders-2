@@ -6,11 +6,16 @@ const ptc = partners[partners.length - 1];
 
 /** Everything after the price list. */
 export default function Sections() {
-  const open = openNow(new Date());
+  // The page is also written at build time, when the hour means nothing
+  const open = import.meta.env.SSR ? null : openNow(new Date());
   return (
     <>
       <section className="lg-ops">
         <h2>What we do for your shop</h2>
+        <p>
+          Muslim Traders is the official PTC distributor in Chakwal, in business
+          since 1988.
+        </p>
         <dl>
           {[retail, wholesale, stock, trade].map(o => (
             <div key={o.title}>
@@ -42,7 +47,13 @@ export default function Sections() {
       </section>
       <section id="contact" className="lg-contact">
         <div className="lg-call">
-          <h2>{open ? "We’re open now" : "We’re closed right now"}</h2>
+          <h2>
+            {open === null
+              ? "Call or visit us"
+              : open
+                ? "We’re open now"
+                : "We’re closed right now"}
+          </h2>
           <a className="lg-phone" href={TEL}>
             {PHONE}
           </a>

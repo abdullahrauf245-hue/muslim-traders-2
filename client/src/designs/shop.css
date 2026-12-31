@@ -408,6 +408,12 @@
 .lg-ops h2 {
   max-width: 9em;
 }
+.lg-ops > p {
+  margin-top: 1.25rem;
+  max-width: 28rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
 .lg-ops dl {
   margin-top: clamp(3rem, 7vw, 6.5rem);
   display: grid;
@@ -516,8 +522,9 @@
 }
 .lg-contact dl div {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0 1rem;
   padding: 0.5rem 0;
 }
 .lg-contact dd {
