@@ -7,10 +7,10 @@ import {
   lettering,
   LOBES,
   MAROON,
-  ROSE,
   token,
+  WHITE,
 } from "./coin";
-import { follow, useStage, type Stage, type View } from "./stage";
+import { follow, motion, useStage, type Stage, type View } from "./stage";
 
 const { clamp, damp, lerp, smoothstep, smootherstep } = THREE.MathUtils;
 
@@ -47,8 +47,8 @@ const VIEWS: View[] = [
 ];
 const PHONE: View[] = [
   { p: 0.02, eye: [-1.4, 1.9, 10], look: [0, 1.5, 0], shift: [0, 0] },
-  { p: 0.17, eye: [2, 5, 25.5], look: [3.45, 1.9, 0], shift: [0, 0] },
-  { p: 1, eye: [2, 5, 25.5], look: [3.45, 1.9, 0], shift: [0, 0] },
+  { p: 0.17, eye: [2.1, 5, 26.5], look: [3.55, 1.9, 0], shift: [0, 0] },
+  { p: 1, eye: [2.1, 5, 26.5], look: [3.55, 1.9, 0], shift: [0, 0] },
 ];
 
 /** Scroll progress at which the coin rests beside each year. */
@@ -66,7 +66,6 @@ function whereIs(p: number) {
 
 function buildRoll(stage: Stage) {
   const { scene, host, camera, pointer, still } = stage;
-  const page = host.closest<HTMLElement>("[data-track]")!;
   daylight(scene, 13);
 
   const world = new THREE.Group();
@@ -81,13 +80,13 @@ function buildRoll(stage: Stage) {
   side.lineTo(-40, -0.22);
   const ribbon = new THREE.Mesh(
     new THREE.ExtrudeGeometry(side, { depth: 4.4, bevelEnabled: false }),
-    new THREE.MeshStandardMaterial({ color: ROSE, roughness: 0.75 })
+    enamel("#4a0a1c", 0.9)
   );
   ribbon.position.z = -2.4;
   ribbon.receiveShadow = true;
   world.add(ribbon);
 
-  const ink = enamel(MAROON);
+  const ink = enamel("#6d0d28");
   const years = timelineData.map((e, i) => {
     const mesh = new THREE.Mesh(lettering(e.year, 3.1, 0.55), ink);
     mesh.castShadow = mesh.receiveShadow = true;
@@ -96,15 +95,12 @@ function buildRoll(stage: Stage) {
     return mesh;
   });
 
-  const coin = new THREE.Mesh(token(R, R * 0.2), ink);
+  const coin = new THREE.Mesh(token(R, R * 0.2), enamel(WHITE));
   coin.castShadow = coin.receiveShadow = true;
   const tilt = new THREE.Group(); // turns the face; the coin inside it rolls
   tilt.add(coin);
   scene.add(tilt);
 
-  const white = new THREE.Color("#ffffff");
-  const blush = new THREE.Color("#f8e9ea");
-  const sky = new THREE.Color();
   let turn = still ? 0 : -9;
   let drop = still ? 0 : 5;
   let fall = 0;
@@ -122,6 +118,7 @@ function buildRoll(stage: Stage) {
   host.addEventListener("pointerdown", () => {
     if (!still && near()) yawSpeed += pointer.x < at.x ? 24 : -24;
   });
+  const moved = motion();
   const reach = (dt: number) => {
     const on = pointer.inside;
     const dx = on ? clamp(pointer.x - at.x, -1.2, 1.2) : 0;
@@ -177,8 +174,6 @@ function buildRoll(stage: Stage) {
       mesh.scale.y = Math.max(rise, 0.001);
     });
 
-    sky.lerpColors(white, blush, smoothstep(p, 0.04, 0.16));
-    page.style.setProperty("--sky", `#${sky.getHexString()}`);
     follow(
       stage,
       camera.aspect < 1 ? PHONE : VIEWS,
@@ -187,6 +182,7 @@ function buildRoll(stage: Stage) {
     );
     camera.updateMatrixWorld();
     at.copy(tilt.position).project(camera);
+    return moved(x, drop, tilt.rotation.y, pitch, nudge, ...camera.position.toArray());
   };
 }
 
@@ -197,7 +193,7 @@ export function RollScene() {
       ref={ref}
       className="ds-canvas"
       role="img"
-      aria-label="A 3D maroon token with a scalloped edge and the letters MT cut through it. As you scroll, it rolls along a path past the years 1988, 1990, 1991 and 2007."
+      aria-label="A 3D white token with a scalloped edge and the letters MT cut through it. As you scroll, it rolls along a path past the years 1988, 1990, 1991 and 2007."
     />
   );
 }
@@ -219,7 +215,7 @@ export function CoinPile({ rupees }: { rupees: number | null }) {
     const h = 0.2;
     const coins = new THREE.InstancedMesh(
       token(r, h, 8).rotateX(-Math.PI / 2),
-      enamel(ROSE),
+      enamel(MAROON),
       MOST
     );
     coins.castShadow = coins.receiveShadow = true;
@@ -236,13 +232,16 @@ export function CoinPile({ rupees }: { rupees: number | null }) {
     const grown = new Float32Array(MOST);
     const o = new THREE.Object3D();
     let shown = 0;
+    const moved = motion();
     const eye = new THREE.Vector3();
     return ({ dt }) => {
       const gap = want.current - shown;
       shown += clamp(gap, -dt * 45, dt * 30);
+      let up = 0;
       for (let i = 0; i < MOST; i++) {
         grown[i] = damp(grown[i], i < shown - 0.01 ? 1 : 0, 11, dt);
         const k = grown[i];
+        up += k;
         const pile = Math.floor(i / PILE);
         const wobble = Math.sin(i * 12.9);
         o.position.set(
@@ -272,6 +271,7 @@ export function CoinPile({ rupees }: { rupees: number | null }) {
       );
       host.dataset.placed = "1";
       camera.lookAt(middle, 0.8, 0);
+      return moved(up, ...camera.position.toArray());
     };
   });
   useEffect(() => {
@@ -290,7 +290,7 @@ export function CoinPile({ rupees }: { rupees: number | null }) {
 export function SpinScene() {
   const ref = useStage(({ scene, camera, host, still }) => {
     daylight(scene, 5);
-    const coin = new THREE.Mesh(token(1.5, 0.3), enamel(ROSE));
+    const coin = new THREE.Mesh(token(1.5, 0.3), enamel(WHITE));
     coin.castShadow = coin.receiveShadow = true;
     coin.rotation.x = -Math.PI / 2;
     const lean = new THREE.Group();
@@ -298,7 +298,7 @@ export function SpinScene() {
     scene.add(lean);
     const floor = new THREE.Mesh(
       new THREE.PlaneGeometry(40, 40),
-      new THREE.ShadowMaterial({ color: "#22020a", opacity: 0.5 })
+      new THREE.ShadowMaterial({ color: "#1c0209", opacity: 0.6 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
@@ -327,6 +327,7 @@ export function SpinScene() {
       const far = camera.aspect < 1.1 ? 1.25 : 1;
       camera.position.set(0, 6.6 * far, 7.8 * far);
       camera.lookAt(0, 1, 0);
+      return clock - dt < 5;
     };
   });
   return (
@@ -334,7 +335,7 @@ export function SpinScene() {
       ref={ref}
       className="ds-canvas lg-spin"
       role="img"
-      aria-label="A rose coloured MT coin spinning until it lies flat."
+      aria-label="A white MT coin spinning until it lies flat."
     />
   );
 }

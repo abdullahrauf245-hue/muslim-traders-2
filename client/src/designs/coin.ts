@@ -9,17 +9,15 @@ import { glyphs, UNITS } from "./glyphs";
 /* The MT token, the years it rolls past, and the light on both. */
 
 // Darker than the page colours, because the lights lift them back up
-export const MAROON = "#560a1b";
-export const ROSE = "#a57f82";
+export const MAROON = "#560b20";
+export const WHITE = "#c6c7c7";
 
-export const enamel = (color: string) =>
+export const enamel = (color: string, roughness = 0.4) =>
   new THREE.MeshPhysicalMaterial({
     color,
-    roughness: 0.4,
+    roughness,
     envMapIntensity: 0.28,
     specularIntensity: 0.35,
-    clearcoat: 0.08,
-    clearcoatRoughness: 0.1,
   });
 
 /** Solid lettering standing on y = 0, centred on x and z. */
@@ -85,8 +83,8 @@ export function token(r: number, t: number, steps = 16) {
 /** Soft daylight from the upper left. */
 export function daylight(scene: THREE.Scene, reach: number) {
   scene.environmentIntensity = 0.75;
-  scene.add(new THREE.HemisphereLight("#ffffff", "#f3d5d6", 1.3));
-  const sun = new THREE.DirectionalLight("#fff4ee", 2);
+  scene.add(new THREE.HemisphereLight("#ffffff", "#a9a9a9", 1.3));
+  const sun = new THREE.DirectionalLight("#ffffff", 2);
   sun.position.set(-7, 13, 9);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);

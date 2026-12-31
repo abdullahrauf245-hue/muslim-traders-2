@@ -1,37 +1,38 @@
-/* Legacy: white, maroon and dusty rose around one coin. */
+/* Legacy: black, maroon and white around one coin. */
 .lg {
-  --maroon: #6b0f24;
-  --deep: #4a0817;
-  --rose: #dca8ad;
-  --blush: #f8e9ea;
-  --bg: #fff;
-  --ink: var(--maroon);
-  --soft: #7c3a48;
-  --accent: var(--maroon);
-  --on-accent: #fff;
-  --accent-deep: #87172f;
-  --focus: #b8485c;
+  --maroon: #7a1230;
+  --black: #161314;
+  --bg: var(--black);
+  --ink: #fff;
+  --soft: #d9d2d4;
+  --accent: #fff;
+  --on-accent: var(--black);
+  --accent-deep: #e6dcdf;
+  --focus: #fff;
   --round: 999px;
-  --head: "Yeseva One", serif;
-  --head-weight: 400;
+  --head: "Cinzel", serif;
+  --head-weight: 700;
   --body: "Plus Jakarta Sans", sans-serif;
   /* Shared price board */
   --pb-bg: #fff;
-  --pb-ink: var(--deep);
+  --pb-ink: var(--black);
   --pb-title: var(--maroon);
-  --pb-field: var(--blush);
-  --pb-field-hover: #f1d8da;
+  --pb-field: #f2eeef;
+  --pb-field-hover: #e5dcdf;
   --pb-on: var(--maroon);
   --pb-round: 18px;
   font-size: 1.125rem;
   overflow-x: clip;
 }
+.lg .pb-prices {
+  --focus: var(--maroon);
+}
 .lg ::selection {
-  background: var(--rose);
-  color: var(--deep);
+  background: var(--maroon);
+  color: #fff;
 }
 .lg h2 {
-  font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+  font-size: clamp(2.1rem, 4.6vw, 4.5rem);
   line-height: 1.02;
 }
 
@@ -66,9 +67,6 @@
 }
 
 /* The coin rolls in front of the headline and behind the notes */
-.lg-track {
-  background: var(--sky, #fff);
-}
 .lg-track .ds-stage {
   z-index: 1;
 }
@@ -80,8 +78,8 @@
   justify-content: space-between;
 }
 .lg h1 {
-  font-size: min(15.4vw, 32svh);
-  line-height: 0.94;
+  font-size: min(13.2vw, 31svh);
+  line-height: 0.98;
   letter-spacing: -0.015em;
 }
 .lg h1 > span {
@@ -133,7 +131,7 @@
   top: 11svh;
 }
 .lg-beat h3 {
-  font-size: clamp(2.5rem, 5.8vw, 5.5rem);
+  font-size: clamp(2rem, 4.6vw, 4.5rem);
   line-height: 1;
 }
 .lg-beat .lg-years {
@@ -144,8 +142,8 @@
 
 /* Operations: each line fills with colour as it reaches the middle of the screen */
 .lg-ops {
-  background: var(--rose);
-  color: var(--deep);
+  background: var(--maroon);
+  color: #fff;
   padding: clamp(5rem, 10vw, 10rem) var(--pad);
 }
 .lg-ops h2 {
@@ -164,8 +162,8 @@
 }
 .lg-ops dt {
   font-family: var(--head);
-  font-size: clamp(1.85rem, 3.7vw, 3.5rem);
-  line-height: 1.05;
+  font-size: clamp(1.5rem, 2.9vw, 2.9rem);
+  line-height: 1.12;
 }
 .lg-ops dd {
   font-size: 1.25rem;
@@ -174,20 +172,20 @@
 }
 
 .lg-owner {
-  background: var(--maroon);
+  background: var(--black);
   color: #fff;
   padding: clamp(6rem, 13vw, 13rem) var(--pad);
 }
 .lg-owner p {
-  max-width: 13em;
+  max-width: 15em;
   font-family: var(--head);
-  font-size: clamp(2.4rem, 6.2vw, 6rem);
-  line-height: 1.08;
+  font-size: clamp(1.9rem, 4.9vw, 4.9rem);
+  line-height: 1.16;
 }
 .lg-owner footer {
   margin-top: 2.5rem;
   font-size: 1.125rem;
-  color: #f3d7da;
+  color: var(--soft);
 }
 .lg-owner strong {
   display: block;
@@ -197,6 +195,7 @@
 
 .lg-brands {
   background: #fff;
+  color: var(--black);
   padding: clamp(5rem, 9vw, 9rem) 0;
 }
 .lg-brands h2 {
@@ -210,17 +209,16 @@
   padding: 0 var(--pad);
   margin-top: 1.5rem;
   font-family: var(--head);
-  font-size: clamp(2.6rem, 7.6vw, 7.5rem);
-  line-height: 1.08;
+  font-size: clamp(2rem, 6.2vw, 6.2rem);
+  line-height: 1.14;
 }
 .lg-brands li:nth-child(even) {
-  color: #b8606d;
+  color: var(--maroon);
 }
 
 .lg-contact {
-  background: var(--deep);
+  background: var(--maroon);
   color: #fff;
-  --focus: var(--rose);
   padding: clamp(4.5rem, 8vw, 8rem) var(--pad) 3.5rem;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -231,21 +229,21 @@
   grid-column: 1 / -1;
 }
 .lg-contact h2 {
-  font-size: clamp(1.75rem, 3vw, 2.75rem);
-  color: var(--rose);
+  font-size: clamp(1.5rem, 2.8vw, 2.6rem);
 }
 .lg-phone {
   display: block;
   width: fit-content;
   margin: 0.5rem 0 1rem;
   font-family: var(--head);
-  font-size: min(11.6vw, 12.5rem);
+  font-size: min(9.6vw, 11rem);
   line-height: 1;
   white-space: nowrap;
-  transition: color 0.2s;
 }
 .lg-phone:hover {
-  color: var(--rose);
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
 }
 .lg-contact address {
   font-style: normal;
@@ -332,7 +330,7 @@
 }
 @keyframes lg-light {
   from {
-    color: #b3707a;
+    color: #c58a9b;
     transform: translateX(6vw);
   }
 }
@@ -347,11 +345,11 @@
     font-size: 1.0625rem;
   }
   .lg-nav > a {
-    font-size: 1.05rem;
+    font-size: 0.92rem;
     white-space: nowrap;
   }
   .lg h1 {
-    font-size: 21.5vw;
+    font-size: 18.4vw;
   }
   .lg-hero {
     padding: 5.5rem var(--pad) 1.5rem;
