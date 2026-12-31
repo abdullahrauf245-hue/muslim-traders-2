@@ -382,6 +382,11 @@
   height: 130svh;
   padding: 0 var(--pad);
 }
+/* Runs on under the next one, so its words hold still until the shelf moves */
+.lg-beat:not(:last-child) {
+  height: 160svh;
+  margin-bottom: -30svh;
+}
 .lg #history {
   scroll-margin-top: -14svh;
 }
@@ -552,9 +557,14 @@
         lg-in linear both,
         lg-out linear forwards;
       animation-timeline: --beat;
+      /* Up as the shelf arrives (see stop() in ShopScene), away once it leaves */
       animation-range:
-        cover 26% cover 40%,
-        cover 60% cover 72%;
+        cover calc(0% + 48svh) cover calc(0% + 72svh),
+        cover calc(0% + 140svh) cover calc(0% + 156svh);
+    }
+    /* The last one leaves with the shop */
+    .lg-beat:last-child > div {
+      animation-name: lg-in;
     }
     .lg-ops dl div {
       animation: lg-light linear both;
@@ -671,7 +681,22 @@
 .lk-shop .lg-beat > div {
   top: auto;
   bottom: 0;
-  padding-bottom: clamp(1.25rem, 5svh, 3rem);
+  padding-bottom: clamp(0.75rem, 2.2svh, 1.5rem);
+}
+/* Side by side where there is room, so the counter hides less of the shelves */
+@media (min-aspect-ratio: 5/4) {
+  .lk-shop .lg-beat > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .lk-shop .lg-beat h3 {
+    grid-row: span 2;
+  }
+  .lk .lg-beat .lg-years {
+    margin: 0;
+  }
 }
 .lk-shop .lk-year {
   position: absolute;
