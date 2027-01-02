@@ -39,88 +39,154 @@ function shutter() {
   return g;
 }
 
-/** Cartons and packs along the shelves, a different mix for each bay. */
-function stock() {
+const NAMES = partners.flatMap(e => e.brands);
+const ROWS = Math.ceil(NAMES.length / 4);
+
+/** Every brand name in white on black, four to a row, for the boxes to pick from. */
+function nameSheet(host: HTMLElement) {
+  const c = document.createElement("canvas");
+  c.width = 2048;
+  c.height = ROWS * 256;
+  const pen = c.getContext("2d")!;
+  const map = new THREE.CanvasTexture(c);
+  map.anisotropy = 8;
+  const draw = () => {
+    pen.fillStyle = "#000";
+    pen.fillRect(0, 0, c.width, c.height);
+    pen.fillStyle = "#fff";
+    pen.textAlign = "center";
+    pen.textBaseline = "middle";
+    NAMES.forEach((name, i) => {
+      const at = name.lastIndexOf(" ");
+      const lines = at < 0 ? [name] : [name.slice(0, at), name.slice(at + 1)];
+      pen.font = "700 100px Cinzel, serif";
+      const wide = Math.max(...lines.map(l => pen.measureText(l).width));
+      const size = Math.min((100 * 480) / wide, lines.length > 1 ? 116 : 190);
+      pen.font = `700 ${size}px Cinzel, serif`;
+      lines.forEach((l, k) =>
+        pen.fillText(
+          l,
+          (i % 4) * 512 + 256,
+          Math.floor(i / 4) * 256 + 134 + (k - (lines.length - 1) / 2) * size
+        )
+      );
+    });
+    map.needsUpdate = true;
+  };
+  draw();
+  // The page's lettering can arrive after the shop does
+  document.fonts.load("700 100px Cinzel").then(
+    () => {
+      draw();
+      host.dispatchEvent(new Event("stage:redraw"));
+    },
+    () => {}
+  );
+  return map;
+}
+
+/** Cartons packed along the shelves, each bay with its own partner's brands. */
+function stock(host: HTMLElement) {
   const seed = (i: number) => Math.abs(Math.sin(i * 12.9898) * 43758.5) % 1;
-  const colors = [
-    "#430818",
-    "#a9a5a3",
-    "#1a1516",
-    "#430818",
-    "#a9a5a3",
-    "#520a1d",
-  ];
+  const colors = ["#430818", "#a9a5a3", "#1a1516", "#a9a5a3", "#520a1d"];
   const items: {
-    x: number;
-    y: number;
-    z: number;
-    w: number;
-    h: number;
-    d: number;
+    at: [number, number, number];
+    size: [number, number, number];
     c: string;
+    /** Which name, and how much of the front it covers */
+    label: [number, number, number];
   }[] = [];
   let i = 0;
-  for (let bay = -1; bay <= partners.length; bay++)
+  for (let bay = -1; bay <= partners.length; bay++) {
+    const { brands } =
+      partners[THREE.MathUtils.clamp(bay, 0, partners.length - 1)];
+    let next = 0;
     for (let row = 0; row < 4; row++) {
-      let x = bay * BAY - BAY / 2 + 0.22;
-      const end = bay * BAY + BAY / 2 - 0.22;
-      while (x < end) {
-        // A run of the same thing, the way a shop faces its shelves
-        const r = seed(++i);
-        const big = row === 0 || r > 0.78;
-        const w = big ? 0.62 : 0.2 + seed(i + 50) * 0.16;
-        const h = big ? 0.5 + seed(i + 9) * 0.12 : 0.34 + seed(i + 20) * 0.26;
-        const c = colors[Math.floor(seed(i + 99) * colors.length)];
-        const count = big ? 1 + Math.floor(r * 3) : 3 + Math.floor(r * 6);
-        for (let k = 0; k < count && x + w < end; k++) {
-          items.push({
-            x: x + w / 2,
-            y: 0.42 + row * 0.86,
-            z: BACK + 0.5 + (seed(i * 31 + k) - 0.5) * 0.05,
-            w: w * 0.94,
-            h,
-            d: 0.55,
-            c,
-          });
-          x += w;
-        }
-        x += seed(i + 7) > 0.8 ? 0.3 : 0.05;
+      // Runs of one brand, sized to fill the shelf from post to post
+      const room = BAY - 0.2;
+      const runs: { w: number; n: number }[] = [];
+      for (let used = 0; used < room - 0.6; ) {
+        const w = 0.78 + seed(++i) * 0.34;
+        const n = seed(i + 50) > 0.55 ? 2 : 1;
+        runs.push({ w, n });
+        used += w * n;
+      }
+      const fit = room / runs.reduce((sum, r) => sum + r.w * r.n, 0);
+      let x = bay * BAY - room / 2;
+      for (const r of runs) {
+        const w = r.w * fit;
+        const c = colors[++i % colors.length];
+        const name = NAMES.indexOf(brands[next++ % brands.length]);
+        const high = seed(i + 20) > 0.5 ? 2 : 1;
+        const h = (0.6 + seed(i + 9) * 0.13) / high;
+        for (let k = 0; k < r.n; k++, x += w)
+          for (let up = 0; up < high; up++) {
+            const wide = Math.min(w * 0.86, h * 0.84 * 2);
+            items.push({
+              at: [
+                x + w / 2,
+                0.42 + row * 0.86 + up * h,
+                BACK + 0.5 + (seed(i * 31 + k + up * 7) - 0.5) * 0.05,
+              ],
+              size: [w * 0.96, h * 0.98, 0.55],
+              c,
+              label: [name, wide / w, wide / 2 / h],
+            });
+          }
       }
     }
+  }
   const g = new THREE.BoxGeometry(1, 1, 1);
   g.translate(0, 0.5, 0);
+  g.setAttribute(
+    "aLabel",
+    new THREE.InstancedBufferAttribute(
+      new Float32Array(items.flatMap(o => o.label)),
+      3
+    )
+  );
   const material = new THREE.MeshStandardMaterial({ roughness: 0.95 });
-  // A plain label band, so each reads as a pack and not a block
+  const names = { value: nameSheet(host) };
+  material.addEventListener("dispose", () => names.value.dispose());
   material.onBeforeCompile = s => {
+    s.uniforms.names = names;
     s.vertexShader = s.vertexShader
       .replace(
         "#include <common>",
-        "#include <common>\nvarying vec2 vFace; varying float vFront;"
+        `#include <common>
+        attribute vec3 aLabel;
+        varying vec2 vFace; varying float vFront; varying vec3 vLabel;`
       )
       .replace(
         "#include <begin_vertex>",
-        "#include <begin_vertex>\nvFace = uv; vFront = normal.z;"
+        "#include <begin_vertex>\nvFace = uv; vFront = normal.z; vLabel = aLabel;"
       );
     s.fragmentShader = s.fragmentShader
       .replace(
         "#include <common>",
-        "#include <common>\nvarying vec2 vFace; varying float vFront;"
+        `#include <common>
+        uniform sampler2D names;
+        varying vec2 vFace; varying float vFront; varying vec3 vLabel;`
       )
       .replace(
         "#include <color_fragment>",
         `#include <color_fragment>
         float lum = dot(diffuseColor.rgb, vec3(0.33));
-        vec3 label = lum > 0.4 ? vec3(0.12, 0.003, 0.015) : vec3(0.6);
-        float band = step(0.5, vFront) * step(0.56, vFace.y) * step(vFace.y, 0.76);
+        vec3 ink = lum > 0.3 ? vec3(0.045, 0.001, 0.006) : vec3(0.72);
+        vec2 at = (vFace - 0.5) / vLabel.yz + 0.5;
+        float cell = floor(vLabel.x + 0.5);
+        vec2 sheet = (vec2(mod(cell, 4.0), ${ROWS}.0 - 1.0 - floor(cell / 4.0)) + at) / vec2(4.0, ${ROWS}.0);
+        vec2 within = step(vec2(0.0), at) * step(at, vec2(1.0));
+        float name = texture2D(names, sheet).r * within.x * within.y * step(0.5, vFront);
         float edge = min(min(vFace.x, 1.0 - vFace.x), min(vFace.y, 1.0 - vFace.y));
-        diffuseColor.rgb = mix(diffuseColor.rgb, label, band * 0.92) * mix(0.55, 1.0, smoothstep(0.0, 0.05, edge));`
+        diffuseColor.rgb = mix(diffuseColor.rgb, ink, name) * mix(0.55, 1.0, smoothstep(0.0, 0.03, edge));`
       );
   };
   const mesh = new THREE.InstancedMesh(g, material, items.length);
   const m = new THREE.Matrix4();
   const color = new THREE.Color();
   items.forEach((o, n) => {
-    m.makeScale(o.w, o.h, o.d).setPosition(o.x, o.y, o.z);
+    m.makeScale(...o.size).setPosition(...o.at);
     mesh.setMatrixAt(n, m);
     mesh.setColorAt(n, color.set(o.c));
   });
@@ -308,7 +374,7 @@ const shop: Build = ({ scene, camera, renderer, host, pointer, still }) => {
       0.38 + row * 0.86,
       BACK + 0.45,
     ]);
-  scene.add(room.mesh(0.75), stock());
+  scene.add(room.mesh(0.75), stock(host));
 
   partners.forEach((e, i) => {
     const mesh = new THREE.Mesh(lettering(e.year, 1.25, 0.22), paint);
