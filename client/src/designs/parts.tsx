@@ -30,10 +30,8 @@ export const operations = {
 };
 
 export const hours = [
-  { day: "Monday to Thursday", time: "7:30 AM – 7:30 PM" },
-  { day: "Friday", time: "7:00 AM – 5:00 PM" },
-  { day: "Saturday", time: "7:30 AM – 7:30 PM" },
-  { day: "Sunday", time: "Closed" },
+  { day: "Saturday to Thursday", time: "7:30 AM – 7:30 PM" },
+  { day: "Friday", time: "Closed" },
 ];
 
 const rupees = (n: number) => Math.trunc(n).toLocaleString("en");

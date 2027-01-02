@@ -1,11 +1,11 @@
 /** Minutes after midnight that the office opens and closes, Sunday first. */
 const WEEK: ([number, number] | null)[] = [
+  [450, 1170],
+  [450, 1170],
+  [450, 1170],
+  [450, 1170],
+  [450, 1170],
   null,
-  [450, 1170],
-  [450, 1170],
-  [450, 1170],
-  [450, 1170],
-  [420, 1020],
   [450, 1170],
 ];
 
